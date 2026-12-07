@@ -4048,7 +4048,9 @@ html{font-synthesis:none;}
   /* it also carries a soft feather below, out of sight while pinned, so the purple
      bleeds into the cream like watercolour as the screen scrolls away */
   .stage.on .layer,.stage.on .layer-g{bottom:calc(100svh - 100lvh);}
-  html body #hmProjects{position:relative; z-index:1;}
+  /* the pin sits above what follows, so the next section can wait underneath and be revealed as the colour bleeds away */
+  .stage.on .pin{z-index:1;}
+  html body #hmProjects{position:relative; z-index:0;}
 
   /* dusk: deep indigo into the brand purple, warming to orchid and a peach glow */
   .stage.on .layer-g{display:block; position:absolute; top:0; left:0; right:0; z-index:2; opacity:0; visibility:hidden; pointer-events:none;
@@ -4084,9 +4086,10 @@ html{font-synthesis:none;}
   .hs-mrx{opacity:0; transform:translate3d(48px,0,0); transition:opacity .8s var(--ease), transform .9s var(--ease);}
   .hs-mrx.hs-mr-in{opacity:1; transform:none;}
   .hs-px{will-change:transform;}
+  html body #hmProjects .hm-sec-head{margin-bottom:12px !important;}
 
   /* ---------- the calm label and value rows: services on the landing, and About ---------- */
-  .hm-services{display:grid; position:relative; z-index:1; grid-template-columns:36% 1fr; column-gap:16px;
+  .hm-services{display:grid; position:relative; z-index:0; grid-template-columns:36% 1fr; column-gap:16px;
     padding:120px 24px 112px; margin:0;}
   .am-k{margin:0; font-family:var(--sans); font-size:15px; line-height:24px; font-weight:400; color:#6B6670; letter-spacing:.01em;}
   .am-v{margin:0; padding:0; list-style:none;}
@@ -4116,7 +4119,7 @@ html{font-synthesis:none;}
   html body #heroSeq .stage.on #qs .q{font-size:clamp(22px,6vw,26px) !important; line-height:1.2 !important; margin:0;}
   /* phones skip the numbers, buttons and lists: the landing ends on the purple statement */
   html body #heroSeq #proof{display:none !important;}
-  #heroSeq .stage.on{height:360vh;}
+  #heroSeq .stage.on{height:460vh;}
 
   /* the hero title fills the content width, ink to ink */
   html body #heroSeq #heroTitle{font-size:calc((100vw - 48px) * .1284) !important;}
@@ -4127,7 +4130,7 @@ html{font-synthesis:none;}
   /* the hero wash: the same three colours as the page, drifting like air */
   .stage.on .pin{background:#FFFCF2;}
   .stage.on .hs-wash{display:block; position:absolute; inset:0; z-index:0; overflow:hidden; pointer-events:none;
-    animation:hsWashIn 1.6s var(--ease) both;}
+    animation:hsWashIn 1.6s var(--ease) backwards;}
   .hs-wash i{position:absolute; inset:-25%; will-change:transform;}
   .hs-wash i:nth-child(1){
     background:
@@ -7137,7 +7140,7 @@ html{font-synthesis:none;}
   var root=document.documentElement;
   var $=function(s){return document.querySelector(s)};
   var stage=$('#stage'),title=$('#heroTitle'),rolls=[].slice.call(document.querySelectorAll('#heroTitle .rl-in')),stats=$('#heroSeq .stats'),card=$('#card'),cardCopy=$('#cardCopy'),
-      layer=$('#layer'),layerG=$('#layerG'),ctxP=$('#ctxP'),qs=$('#qs'),ln=$('#ln'),lnText=$('#ln .line'),lead=$('#lead'),proof=$('#proof'),chrome=$('#chrome'),
+      layer=$('#layer'),layerG=$('#layerG'),ctxP=$('#ctxP'),pin=$('#stage .pin'),wash=$('#stage .hs-wash'),qs=$('#qs'),ln=$('#ln'),lnText=$('#ln .line'),lead=$('#lead'),proof=$('#proof'),chrome=$('#chrome'),
       bar=$('#prog i'),cta=$('#cta'),loader=$('#loader');
   var items=[].slice.call(document.querySelectorAll('[data-rv]'));
   var mq=matchMedia('(prefers-reduced-motion: reduce)');
@@ -7259,7 +7262,7 @@ html{font-synthesis:none;}
     }
     /* the proof screen is taller than a phone, so the page leaves room for the rest of it once the pin lets go */
     /* phones: the projects start rising in just as the colour finishes dissolving */
-    stage.style.marginBottom=phone?(-.3*vh)+'px':'';
+    stage.style.marginBottom=phone?(-vh)+'px':'';
     M.start=stage.getBoundingClientRect().top+scrollY;
     M.len=Math.max(1,stage.offsetHeight-vh);
     M.S=.22*Math.max(vw,vh);
@@ -7296,13 +7299,13 @@ html{font-synthesis:none;}
   }
 
   /* the watercolour melt: soft edged holes grow and reveal what is underneath */
-  function meltOn(el,m){
-    if(m>0){
+  function meltOn(el,m,keep,S0,R0,lin){
+    if(m>0||keep){
       el.classList.add('melt');
-      var S=M.S,delays=[0,.12,.25];
+      var S=S0||M.S,R=R0||M.Rmax,delays=lin?[0,.1,.2]:[0,.12,.25];
       for(var i=0;i<3;i++){
-        var t=E(seg(m,delays[i],1));
-        el.style.setProperty('--r'+(i+1),lerp(-S,M.Rmax,t)+'px');
+        var t=seg(m,delays[i],1);t=lin?t:E(t);
+        el.style.setProperty('--r'+(i+1),lerp(-S,R,t)+'px');
       }
       el.style.setProperty('--S',S+'px');
     }else{el.classList.remove('melt')}
@@ -7352,12 +7355,12 @@ html{font-synthesis:none;}
     ink(M.cpW,ci,co);
 
     /* the gradient washes in under the question */
-    var g=E(seg(p,.53,.61)),m=seg(p,.875,.955);
+    var g=E(seg(p,.53,.61)),m=seg(p,.835,1);
     layerG.style.opacity=g.toFixed(3);
     layerG.style.visibility=(g>0&&m<1)?'visible':'hidden';
 
     /* the question inks in alone in the middle, then rises to make room */
-    var qi=seg(p,.548,.6),qo=E(seg(p,.63,.69)),out=seg(p,.84,.89);
+    var qi=seg(p,.548,.6),qo=E(seg(p,.63,.69)),out=seg(p,.815,.865);
     var gT=M.qh+M.gap+M.lh*M.S0,gTop=Math.max(96,(VH-gT)/2);
     var qAlone=(VH-M.qh)/2-M.qTop,qGroup=gTop-M.qTop;
     var qv=qi>0&&out<1;
@@ -7378,7 +7381,13 @@ html{font-synthesis:none;}
 
     /* the colour soaks away and the airy wash is back */
     layer.style.visibility=(e3>0&&m<1)?'visible':'hidden';
-    meltOn(layer,m);meltOn(layerG,m);
+    /* the mask stays on from the start, so Safari never repaints it mid scroll */
+    /* soft wide edges, sized to just cover the phone, so the colour bleeds away gently */
+    var mS=.45*Math.max(M.vw,VH),mR=Math.hypot(M.vw,VH)*.8;
+    meltOn(layer,m,true,mS,mR,true);meltOn(layerG,m,true,mS,mR,true);
+    /* the cream behind the colour opens up, so the services waiting underneath show through the bleed */
+    pin.style.background=m>0?'transparent':'';
+    wash.style.opacity=m>0?(1-seg(m,0,.55)).toFixed(3):'';
     proof.style.visibility='hidden';
   }
 
@@ -7387,7 +7396,17 @@ html{font-synthesis:none;}
     if(!on||!stage.offsetParent){window.heroDark=false;document.body.classList.remove('hero-light','hero-clear','hero-moving','hero-barless');return}
     var p=clamp((scrollY-M.start)/M.len,0,1);
     /* phones: the card's words hold on the full purple for a beat before moving on */
-    if(M.phone){var HA=.52,HH=.08,HS=1-HH,ha=HA*HS;p=p<ha?p/HS:(p<ha+HH?HA:(p-HH)/HS);}
+    if(M.phone){
+      /* two held beats: the card's words, and a longer one on the statement so it can be read */
+      var holds=[[.52,.08],[.80,.18]],HS=1,acc=0,pp=0,q=null;
+      holds.forEach(function(h){HS-=h[1]});
+      for(var hi=0;hi<holds.length&&q===null;hi++){
+        var hs=acc+(holds[hi][0]-pp)*HS;
+        if(p<hs)q=pp+(p-acc)/HS;else if(p<hs+holds[hi][1])q=holds[hi][0];
+        else{acc=hs+holds[hi][1];pp=holds[hi][0]}
+      }
+      p=q===null?Math.min(1,pp+(p-acc)/HS):q;
+    }
     /* phones end on the statement held on the purple; the whole screen then
        scrolls away like any other section to bring in the projects */
     var raw=p;
@@ -7484,7 +7503,7 @@ html{font-synthesis:none;}
   /* phones: the sections after the hero settle in as they scroll into view */
   (function(){
     if(innerWidth>=768||mq.matches||!('IntersectionObserver' in window))return;
-    var groups=['#hmServices .am-k','#hmServices li','#hmProjects .hm-sec-head > *','#hmProjects .hm-filter-row','#hmProjects .hm-proj-stage',
+    var groups=['#hmProjects .hm-sec-head > *','#hmProjects .hm-filter-row','#hmProjects .hm-proj-stage',
       '.hm-testi .hm-sec-head > *','.hm-faq .hm-sec-head > *','.hm-faq .hm-q'];
     var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('hs-mr-in');obs.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.01});
     groups.forEach(function(sel){
@@ -7508,13 +7527,16 @@ html{font-synthesis:none;}
       tk=false;var vh=innerHeight;
       heads.forEach(function(h){
         var r=h.getBoundingClientRect();if(r.bottom<-200||r.top>vh+200)return;
-        var c=(r.top+r.height/2-vh/2);h.style.transform='translate3d(0,'+(c*.07).toFixed(1)+'px,0)';
+        var c=(r.top+r.height/2-vh/2);h.style.transform='translate3d(0,'+(c*.04).toFixed(1)+'px,0)';
       });
       if(wave){
-        var t=wave.getBoundingClientRect().top,sc=Math.max(0,Math.min(1.6*vh,vh-t)),o=sc-.55*vh;
-        wave.style.setProperty('--w0',(o*.06).toFixed(1)+'px');
-        wave.style.setProperty('--w1',(o*.2-14).toFixed(1)+'px');
-        wave.style.setProperty('--w2',(o*.34-30).toFixed(1)+'px');
+        /* nothing reaches above the wave's own top edge; the swells wait below
+           and rise quickly into place as the testimonials come up */
+        var t=wave.getBoundingClientRect().top,k=Math.max(0,Math.min(1,(vh*.92-t)/(vh*.42)));
+        k=k*k*(3-2*k);
+        wave.style.setProperty('--w0',((1-k)*70).toFixed(1)+'px');
+        wave.style.setProperty('--w1',((1-k)*140).toFixed(1)+'px');
+        wave.style.setProperty('--w2',((1-k)*230).toFixed(1)+'px');
       }
     }
     addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(px)}},{passive:true});
