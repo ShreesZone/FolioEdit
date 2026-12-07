@@ -4037,6 +4037,9 @@ html{font-synthesis:none;}
   .stage.on .proofscene{bottom:auto; min-height:100%; justify-content:flex-start;
     padding-top:112px; padding-bottom:64px;}
   .stage.on .proof{gap:48px;}
+  /* the purple runs past the pin so it still fills the screen once Safari's toolbar tucks away */
+  .stage.on .layer{bottom:calc(100svh - 100lvh);}
+  html body #heroSeq .stage.on #qs .q{font-size:clamp(26px,7.6vw,32px) !important; line-height:1.2 !important; margin:0;}
   /* the statement flows as one paragraph on a phone instead of breaking into uneven pieces */
   #heroSeq .hs-lead .sl, #heroSeq .hs-lead i{display:inline;}
   #heroSeq .hs-lead .sl:not(:last-child)::after{content:" ";}
@@ -6999,6 +7002,10 @@ html{font-synthesis:none;}
     /* phones: rebuild the statement as the lines it actually wraps to, so each
        line can sit centred on the purple and then settle left, as on the web */
     if(phone){
+      /* on the purple the statement reads larger, so it wraps to a narrower box first */
+      var lfs=parseFloat(getComputedStyle(lnText).fontSize)||26;
+      M.pS0=Math.max(1,Math.min(34,Math.max(28,.082*vw))/lfs);
+      lnText.style.width=Math.min(M.lw,(vw-48)/M.pS0)+'px';
       if(!M.lnSrc)M.lnSrc=lnText.innerHTML;
       var words=[].map.call(lnText.querySelectorAll('.sl'),function(x){return x.textContent}).join(' ').replace(/[ \t\n\r]+/g,' ').trim().split(' ');
       lnText.innerHTML=words.map(function(w){return '<span class="w">'+w+'</span>'}).join(' ');
@@ -7016,13 +7023,21 @@ html{font-synthesis:none;}
     M.slc=M.sl.map(function(s){var t=s.firstElementChild;return (s.offsetWidth-t.offsetWidth)/2});
     M.vw=vw;M.vh=vh;M.S0=vw>=1280?1.46:1.3;
     /* on a phone the line already fills the width, so it holds its size on the purple */
-    if(phone)M.S0=Math.max(1,Math.min(1.12,(vw-48)/Math.max(1,M.lw)));
+    M.tw=M.lw;M.ext=0;
+    if(phone){
+      M.S0=M.pS0;M.tw=lnText.offsetWidth;M.lh=lnText.offsetHeight;
+      var qp=qs.querySelector('.q');M.qTop=qp.offsetTop;M.qh=qp.offsetHeight;
+      /* the gap is measured glyph to glyph, so take out each line's own leading */
+      var qcs=getComputedStyle(qp),lcs=getComputedStyle(lnText);
+      M.gap=16-((parseFloat(qcs.lineHeight)-parseFloat(qcs.fontSize))/2||0)-((parseFloat(lcs.lineHeight)-lfs)/2*M.S0||0);
+      M.ext=Math.max(0,layer.offsetHeight-vh);
+    }
     /* the proof screen is taller than a phone, so the page leaves room for the rest of it once the pin lets go */
     stage.style.marginBottom=phone?Math.max(0,proof.offsetHeight-vh)+'px':'';
     M.start=stage.getBoundingClientRect().top+scrollY;
     M.len=Math.max(1,stage.offsetHeight-vh);
     M.S=.22*Math.max(vw,vh);
-    M.Rmax=Math.hypot(vw,vh)*1.1;
+    M.Rmax=Math.hypot(vw,vh+M.ext)*1.1;
   }
 
   /* the longest line of the paragraph sets how wide the numerals may run, so
@@ -7080,7 +7095,7 @@ html{font-synthesis:none;}
     cardCopy.style.transform='translate3d('+(M.ccx*e3)+'px,'+(M.ccy*e3)+'px,0) scale('+(1+.045*e3)+')';
     cardCopy.style.opacity=1-seg(e3,.84,.94);
     var k=1-e3;
-    layer.style.clipPath='inset('+(M.ct*k)+'px '+((M.vw-M.cl-M.cw)*k)+'px '+((M.vh-M.ct-M.ch)*k)+'px '+(M.cl*k)+'px round '+(M.cr*k)+'px)';
+    layer.style.clipPath='inset('+(M.ct*k)+'px '+((M.vw-M.cl-M.cw)*k)+'px '+((M.vh+M.ext-M.ct-M.ch)*k)+'px '+(M.cl*k)+'px round '+(M.cr*k)+'px)';
 
     /* D: "In simple words?" holds, then drifts up and fades as the line rises in from below */
     var qi=seg(p,.52,.575),qo=E(seg(p,.65,.735));
@@ -7088,6 +7103,15 @@ html{font-synthesis:none;}
        leaves once the statement sets off for the corner */
     var d=qi*(1-seg(p,.80,.865));
     qs.style.opacity=d;qs.style.visibility=d>0?'visible':'hidden';
+    /* phones: the question and the statement sit as one centred group, 16px apart,
+       measured against what is actually visible right now */
+    var gTop=0;
+    if(M.phone){
+      var VH=innerHeight||M.vh,gT=M.qh+M.gap+M.lh*M.S0;
+      gTop=Math.max(96,(VH-gT)/2);
+      var qAlone=(VH-M.qh)/2-M.qTop,qGroup=gTop-M.qTop;
+      qs.style.transform='translate3d(0,'+((1-qi)*14+lerp(qAlone,qGroup,qo))+'px,0)';
+    }else
     qs.style.transform='translate3d(0,'+((1-qi)*14-qo*M.vh*.30)+'px,0)';
 
     /* E: the line scrolls in, becomes prominent, then travels to its place top left as the purple melts */
@@ -7095,17 +7119,20 @@ html{font-synthesis:none;}
     /* bigger while it owns the purple screen, settling to the size it keeps
        once it lands beside the numbers */
     var sc=1+(M.S0-1)*(1-tr);
-    var cx=(M.vw-M.lw*sc)/2-M.lx,cy=(M.vh-M.lh*sc)/2-M.ly;
+    var cx=(M.vw-M.tw*sc)/2-M.lx,cy=M.phone?gTop+M.qh+M.gap-M.ly:(M.vh-M.lh*sc)/2-M.ly;
     var lx=cx*(1-tr),ly=cy*(1-tr)+(1-li)*M.vh*.2;
     lnText.style.transform='translate3d('+lx+'px,'+ly+'px,0) scale('+sc+')';
     /* centred while it holds, resolving to left aligned as it travels */
     if(M.sl)M.sl.forEach(function(s,i){s.style.transform='translateX('+(M.slc[i]*(1-tr))+'px)'});
     var lc=seg(tr,.2,.7);
     lnText.style.color='rgb('+Math.round(lerp(255,30,lc))+','+Math.round(lerp(255,34,lc))+','+Math.round(lerp(255,38,lc))+')';
-    var lo=li*(p<.93?1:0);
+    /* phones wrap the larger statement differently, so it hands over to the
+       paragraph with a soft crossfade as it lands */
+    var xf=M.phone?seg(tr,.55,1):0;
+    var lo=li*(1-xf)*(p<.93?1:0);
     ln.style.opacity=lo;ln.style.visibility=lo>0?'visible':'hidden';
     lnText.style.opacity=1;
-    lead.style.opacity=p>=.93?1:0;
+    lead.style.opacity=p>=.93?1:xf;
 
     /* F: watercolour melt, soft edged holes grow and reveal the beige */
     var m=seg(p,.80,.93);
