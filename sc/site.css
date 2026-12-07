@@ -72,3 +72,14 @@ html body .next-title{max-width:none !important;}
 html body #page-contact .booking-section{min-height:0 !important; justify-content:flex-start !important; padding-top:clamp(36px,6vh,72px) !important; margin-top:-16vh; position:relative; z-index:1;}
 html body #page-contact .contact-wrap > *{will-change:transform,opacity;}
 @media (max-width:767px){ html body #page-contact .booking-section{margin-top:-8vh;} }
+
+/* home FAQ: calmer questions, slimmer rows, the answer sits close under its question */
+html body .hm-q-head{font-size:clamp(16px,1.3vw,21px) !important; line-height:1.35 !important;
+  padding-top:clamp(14px,1.35vw,20px) !important; padding-bottom:clamp(14px,1.35vw,20px) !important;
+  transition:color .4s var(--ease), padding .45s var(--ease) !important;}
+html body .hm-q-ico{width:clamp(32px,2.6vw,42px) !important;}
+html body .hm-q.open .hm-q-head{padding-bottom:6px !important;}
+html body .hm-q-body{font-size:clamp(15px,1.1vw,18px) !important; line-height:1.6 !important;
+  padding-bottom:clamp(16px,1.6vw,22px) !important;}
+/* breathing room between the last question and the footer bar */
+html body #hmFaq.hm-sec{padding-bottom:calc(64px + 32px + env(safe-area-inset-bottom,0px)) !important;}

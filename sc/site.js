@@ -79,3 +79,35 @@
   addEventListener('scroll', function(){ if (!tick){ tick = true; requestAnimationFrame(run); } }, { passive:true });
   new MutationObserver(run).observe(page, { attributes:true, attributeFilter:['class'] });
 })();
+
+/* home FAQ: while an answer is open and on screen, the footer bar steps aside,
+   and the page eases down just enough for the whole answer to be read */
+(function(){
+  var grid = document.getElementById('faqGrid');
+  if (!grid || typeof window.updateChrome !== 'function') return;
+  var base = window.updateChrome;
+  function openOnScreen(){
+    var q = grid.querySelector('.hm-q.open'); if (!q) return false;
+    var r = q.getBoundingClientRect();
+    return r.bottom > 0 && r.top < window.innerHeight;
+  }
+  window.updateChrome = function(){
+    base.apply(this, arguments);
+    if (openOnScreen()){
+      document.body.classList.add('bar-hide');
+      document.body.classList.remove('bar-glass');
+    }
+  };
+  grid.addEventListener('click', function(e){
+    var head = e.target.closest && e.target.closest('.hm-q-head'); if (!head) return;
+    var q = head.closest('.hm-q');
+    setTimeout(function(){
+      window.updateChrome();
+      if (!q.classList.contains('open')) return;
+      var body = q.querySelector('.hm-q-body');
+      var bottom = head.getBoundingClientRect().bottom - 14 + 6 + body.offsetHeight;
+      var room = window.innerHeight - 32;
+      if (bottom > room) window.scrollBy({ top: bottom - room, behavior: 'smooth' });
+    }, 30);
+  });
+})();
