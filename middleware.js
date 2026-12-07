@@ -46,14 +46,9 @@ export default async function middleware(req) {
     const form = await req.formData();
     const tried = String(form.get('password') || '').trim();
     if (tried === password) {
-      return new Response(null, {
-        status: 303,
-        headers: {
-          location: '/',
-          'set-cookie': `${COOKIE}=${key}; Path=/; Max-Age=${THIRTY_DAYS}; HttpOnly; Secure; SameSite=Lax`,
-          'cache-control': 'no-store',
-        },
-      });
+      const headers = new Headers({ location: '/', 'cache-control': 'no-store' });
+      headers.append('set-cookie', `${COOKIE}=${key}; Path=/; Max-Age=${THIRTY_DAYS}; HttpOnly; Secure; SameSite=Lax`);
+      return new Response(null, { status: 303, headers });
     }
     await new Promise(r => setTimeout(r, 600)); // a small pause makes guessing slow
     return lockPage(true);
