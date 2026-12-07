@@ -111,3 +111,34 @@
     }, 30);
   });
 })();
+
+/* light protection: no right click save or dragging for pictures and videos,
+   here and inside the prototype frames. Screenshots can't be blocked by any website. */
+(function(){
+  var MEDIA = 'img,video,picture,canvas,svg,.sc-phone,.sc-phone-frame,[style*="background-image"]';
+  function guard(doc){
+    if (!doc || doc.__folioGuard) return; doc.__folioGuard = true;
+    doc.addEventListener('contextmenu', function(e){
+      var t = e.target; if (t && t.closest && t.closest(MEDIA)) e.preventDefault();
+    }, true);
+    doc.addEventListener('dragstart', function(e){
+      var t = e.target; if (t && t.closest && t.closest('img,video,picture,svg,a img')) e.preventDefault();
+    }, true);
+  }
+  guard(document);
+  function videos(root){
+    (root || document).querySelectorAll('video').forEach(function(v){
+      v.setAttribute('controlsList','nodownload noremoteplayback');
+      v.setAttribute('disablePictureInPicture','');
+    });
+  }
+  function frames(){
+    document.querySelectorAll('iframe').forEach(function(f){
+      try { var d = f.contentDocument; if (d && d.readyState !== 'loading'){ guard(d); videos(d); } } catch(e){}
+      if (!f.__folioHook){ f.__folioHook = true; f.addEventListener('load', function(){ try { guard(f.contentDocument); videos(f.contentDocument); } catch(e){} }); }
+    });
+  }
+  videos(); frames();
+  var queued = false;
+  new MutationObserver(function(){ if (queued) return; queued = true; setTimeout(function(){ queued = false; videos(); frames(); }, 400); }).observe(document.documentElement, { childList:true, subtree:true });
+})();

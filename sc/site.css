@@ -83,3 +83,6 @@ html body .hm-q-body{font-size:clamp(15px,1.1vw,18px) !important; line-height:1.
   padding-bottom:clamp(16px,1.6vw,22px) !important;}
 /* breathing room between the last question and the footer bar */
 html body #hmFaq.hm-sec{padding-bottom:calc(64px + 32px + env(safe-area-inset-bottom,0px)) !important;}
+
+/* light protection: pictures and videos can't be dragged out or selected */
+html body img, html body video, html body picture, html body svg image{-webkit-user-drag:none; user-drag:none; -webkit-touch-callout:none; user-select:none; -webkit-user-select:none;}
