@@ -4023,7 +4023,7 @@ html{font-synthesis:none;}
 @media (max-width:767px) and (prefers-reduced-motion:reduce){ .fab-back{transition:opacity .2s linear;} .fab-back.pop{animation:none;} }
 </style>
 <style>
-.hs-wash,.layer-g,.hs-ctxp{display:none;}
+.hs-wash,.layer-g,.hs-ctxp,.hm-services{display:none;}
 @keyframes hsWashIn{from{opacity:0}to{opacity:1}}
 @keyframes hsDriftA{0%{transform:translate3d(-4%,-3%,0) rotate(-4deg) scale(1)}50%{transform:translate3d(3%,2%,0) rotate(2deg) scale(1.08)}100%{transform:translate3d(6%,-2%,0) rotate(6deg) scale(1.02)}}
 @keyframes hsDriftB{0%{transform:translate3d(5%,4%,0) scale(1.06)}50%{transform:translate3d(-3%,-1%,0) scale(.98)}100%{transform:translate3d(-6%,3%,0) scale(1.1)}}
@@ -4084,6 +4084,32 @@ html{font-synthesis:none;}
   .hs-mrx{opacity:0; transform:translate3d(48px,0,0); transition:opacity .8s var(--ease), transform .9s var(--ease);}
   .hs-mrx.hs-mr-in{opacity:1; transform:none;}
   .hs-px{will-change:transform;}
+
+  /* ---------- the calm label and value rows: services on the landing, and About ---------- */
+  .hm-services{display:grid; position:relative; z-index:1; grid-template-columns:36% 1fr; column-gap:16px;
+    padding:120px 24px 112px; margin:0;}
+  .am-k{margin:0; font-family:var(--sans); font-size:15px; line-height:24px; font-weight:400; color:#6B6670; letter-spacing:.01em;}
+  .am-v{margin:0; padding:0; list-style:none;}
+  .am-list li{font-family:var(--f-dom); font-weight:300; font-size:24px; line-height:32px; color:#1E2226; letter-spacing:-.01em;}
+  .am-list li + li{margin-top:6px;}
+  html body .am-list li span{display:block; font-family:'Mabry Pro',sans-serif !important; font-size:15px; line-height:22px; color:#6B6670; letter-spacing:0; margin-top:2px;}
+  .am-list.am-sm li{font-family:var(--sans); font-weight:400; font-size:18px; line-height:28px; letter-spacing:0;}
+  .am-list.am-sm li + li{margin-top:2px;}
+  .am-v p{margin:0; font-family:var(--sans); font-size:18px; line-height:28px; color:#1E2226;}
+  .am-links a{color:var(--p-500,#5A00CD); text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1px;}
+
+  #page-aboutm.active{display:block; padding:132px 24px 120px; box-sizing:border-box; min-height:100vh;}
+  .am-top{display:flex; flex-direction:column; gap:20px;}
+  .am-intro{margin:0; font-family:var(--f-dom); font-weight:300; font-size:30px; line-height:40px; letter-spacing:-.015em; color:#1E2226; text-wrap:pretty;}
+  .am-quote{margin:112px 0; padding:0; text-align:center;}
+  .am-mark{display:block; font-family:var(--f-old); font-size:40px; line-height:24px; color:var(--p-500,#5A00CD);}
+  .am-quote p{margin:12px auto 0; max-width:300px; font-family:var(--f-old); font-weight:200; font-size:24px; line-height:32px; color:#1E2226; text-wrap:balance;}
+  .am-rows{display:flex; flex-direction:column; gap:56px;}
+  .am-row{display:grid; grid-template-columns:36% 1fr; column-gap:16px; align-items:start;}
+  .am-row.am-stack{grid-template-columns:1fr; row-gap:12px;}
+  .am-stack .am-v p{font-size:20px; line-height:30px;}
+  .am-ctas{display:flex; flex-direction:column; gap:12px; margin-top:96px;}
+  .am-ctas .hs-btn{display:flex; justify-content:center; width:100%; box-sizing:border-box;}
   /* FAQ answers ease in as their row opens */
   .hm-q-body{opacity:0; transform:translate3d(0,-6px,0); transition:opacity .45s ease .12s, transform .6s var(--ease);}
   .hm-q.open .hm-q-body{opacity:1; transform:none;}
@@ -4534,6 +4560,16 @@ html{font-synthesis:none;}
   </div>
 
   <!-- ============ 04  FEATURED PROJECTS ============ -->
+  <!-- phones: what I do, set calm and airy right after the hero -->
+  <section class="hm-services" id="hmServices" aria-label="Services">
+    <p class="am-k">Services</p>
+    <ul class="am-v am-list">
+      <li>Product Design <span>(Web &amp; App, iOS &amp; Android)</span></li>
+      <li>Interaction Design</li>
+      <li>UX Consulting <span>(Behavioural Design &amp; Gamification)</span></li>
+    </ul>
+  </section>
+
   <section class="hm-sec hm-projects" id="hmProjects">
     <div class="hm-sec-head">
       <span class="hm-pill">Selected work</span>
@@ -5113,6 +5149,79 @@ html{font-synthesis:none;}
   </div>
 </div>
 
+<!-- ==================== ABOUT (phones) ==================== -->
+<div class="page" id="page-aboutm">
+  <section class="am-top">
+    <p class="am-k reveal">About</p>
+    <h1 class="am-intro reveal">Hey there, I&#8217;m Sreelakshmi, though most people call me Shree, a product designer with a fintech base, building experiences that save users time and make businesses more money, across whatever industry I land in.</h1>
+  </section>
+
+  <blockquote class="am-quote reveal">
+    <span class="am-mark" aria-hidden="true">&#8220;</span>
+    <p>I study how people handle money and time, to build products that make both a little easier to live with&nbsp;:)</p>
+  </blockquote>
+
+  <section class="am-rows" aria-label="At a glance">
+    <div class="am-row am-stack reveal">
+      <p class="am-k">Experience</p>
+      <div class="am-v"><p>It&#8217;s been five years as a Product Designer, built on two years of graphic design and three years of freelance work before that.</p></div>
+    </div>
+    <div class="am-row reveal">
+      <p class="am-k">Services</p>
+      <ul class="am-v am-list">
+        <li>Product Design <span>(Web &amp; App, iOS &amp; Android)</span></li>
+        <li>Interaction Design</li>
+        <li>UX Consulting <span>(Behavioural Design &amp; Gamification)</span></li>
+      </ul>
+    </div>
+    <div class="am-row reveal">
+      <p class="am-k">Specialisation</p>
+      <ul class="am-v am-list"><li>Fintech</li></ul>
+    </div>
+    <div class="am-row reveal">
+      <p class="am-k">Industries served</p>
+      <ul class="am-v am-list am-sm">
+        <li>Fintech</li><li>Legal and government</li><li>Education</li><li>Membership and lifestyle</li><li>Health and wellness</li><li>Entertainment</li>
+      </ul>
+    </div>
+    <div class="am-row reveal">
+      <p class="am-k">Skills</p>
+      <ul class="am-v am-list am-sm">
+        <li>UX Research</li><li>User Flow and Journey Mapping</li><li>Intuitive UI Designing</li><li>Design System</li><li>Product Discovery and Strategy</li>
+      </ul>
+    </div>
+    <div class="am-row reveal">
+      <p class="am-k">Tools</p>
+      <ul class="am-v am-list am-sm">
+        <li>Figma</li><li>Framer</li><li>Miro</li><li>Claude</li><li>Adobe Suite</li><li>Vercel</li>
+      </ul>
+    </div>
+    <div class="am-row reveal">
+      <p class="am-k">Currently learning</p>
+      <ul class="am-v am-list am-sm"><li>UI Mastery at DesignLab</li></ul>
+    </div>
+    <div class="am-row reveal">
+      <p class="am-k">Open to</p>
+      <ul class="am-v am-list am-sm">
+        <li>Full time: Remote</li><li>Hybrid (Dubai)</li><li>Also open to remote consulting</li>
+      </ul>
+    </div>
+    <div class="am-row reveal">
+      <p class="am-k">Reach out</p>
+      <ul class="am-v am-list am-sm am-links">
+        <li><a href="mailto:shreedotme@gmail.com">shreedotme@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/sreelakshmi-raghunath" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="/Sreelakshmi_Raghunath_Resume.pdf" target="_blank" rel="noopener">Download my resume</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="am-ctas reveal">
+    <a class="hs-btn hs-btn-primary" href="#" data-nav="work">View my work</a>
+    <a class="hs-btn" href="#" data-nav="contact">Book a call</a>
+  </div>
+</div>
+
 <!-- ==================== CASE STUDIES INDEX ==================== -->
 <div class="page" id="page-caseindex">
   <nav class="site-nav pad">
@@ -5680,10 +5789,13 @@ html{font-synthesis:none;}
     c3pay:'page-case', adcb:'page-adcb',
     /* StarClubs has no page of its own yet, so it lands on the placeholder
        rather than failing silently when someone clicks the tile */
-    starclubs:'page-starclubs'
+    starclubs:'page-starclubs',
+    /* phones get a page of their own for About */
+    about:'page-aboutm'
   };
   let currentPage = 'home';
   let animating = false;
+  window.siteGoTo = (t, f) => goTo(t, f);
 
   function goTo(target, andThen){
     if (animating || target === currentPage) return;
@@ -7372,7 +7484,7 @@ html{font-synthesis:none;}
   /* phones: the sections after the hero settle in as they scroll into view */
   (function(){
     if(innerWidth>=768||mq.matches||!('IntersectionObserver' in window))return;
-    var groups=['#hmProjects .hm-sec-head > *','#hmProjects .hm-filter-row','#hmProjects .hm-proj-stage',
+    var groups=['#hmServices .am-k','#hmServices li','#hmProjects .hm-sec-head > *','#hmProjects .hm-filter-row','#hmProjects .hm-proj-stage',
       '.hm-testi .hm-sec-head > *','.hm-faq .hm-sec-head > *','.hm-faq .hm-q'];
     var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('hs-mr-in');obs.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.01});
     groups.forEach(function(sel){
@@ -7482,6 +7594,7 @@ html{font-synthesis:none;}
     if (nav && document.body.classList.contains('nav-open')){
       const close = document.getElementById('navClose'); if (close) close.click();
     }
+    if (innerWidth < 768 && window.siteGoTo){ setTimeout(() => window.siteGoTo('about'), nav && document.body.classList.contains('nav-open') ? 350 : 0); return; }
     const onHome = document.getElementById('page-home').classList.contains('active');
     if (onHome) setTimeout(toAbout, 350);
     else if (typeof goTo === 'function') goTo('home', () => setTimeout(toAbout, 300));
