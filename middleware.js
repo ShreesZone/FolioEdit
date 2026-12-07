@@ -4,7 +4,7 @@
    never in this file. Change it there and every old unlock stops working. */
 
 export const config = {
-  matcher: '/((?!og\\.jpg|Sreelakshmi_Raghunath_Resume\\.pdf|favicon\\.ico|robots\\.txt|lock/).*)',
+  matcher: '/((?!og-v2\\.jpg|Sreelakshmi_Raghunath_Resume\\.pdf|favicon\\.ico|robots\\.txt|lock/).*)',
 };
 
 const COOKIE = 'folio_key';
@@ -76,61 +76,78 @@ const LOCK_HTML = `<!DOCTYPE html>
 <meta property="og:title" content="The Folio Edit By Shree">
 <meta property="og:description" content="Product Designer with 5+ years of experience">
 <meta property="og:url" content="https://thefolioedit.com/">
-<meta property="og:image" content="https://thefolioedit.com/og.jpg">
+<meta property="og:image" content="https://thefolioedit.com/og-v2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://thefolioedit.com/og.jpg">
-<link rel="preload" href="/lock/domaine-300.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="twitter:image" content="https://thefolioedit.com/og-v2.jpg">
+<link rel="preload" href="/lock/editorial-200.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:'Domaine';font-weight:300;src:url(/lock/domaine-300.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Editorial';font-weight:200;src:url(/lock/editorial-200.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Mabry';font-weight:300;src:url(/lock/mabry-300.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Mabry';font-weight:400;src:url(/lock/mabry-400.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Mabry';font-weight:500;src:url(/lock/mabry-500.woff2) format('woff2');font-display:swap}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{min-height:100%}
 body{min-height:100vh;min-height:100svh;background:#FFFCF2;color:#1E2226;font-family:'Mabry',system-ui,sans-serif;
-  display:flex;align-items:center;justify-content:center;padding:32px 24px;position:relative;overflow-x:hidden}
+  display:flex;align-items:center;justify-content:center;padding:40px 24px;position:relative;overflow-x:hidden}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;
-  background:radial-gradient(55% 60% at 92% 6%,rgba(252,223,166,.7),transparent 70%),
-             radial-gradient(55% 60% at 6% 100%,rgba(223,216,255,.85),transparent 70%)}
-main{position:relative;width:100%;max-width:640px;opacity:0;transform:translateY(14px);animation:in .9s cubic-bezier(.2,.7,.2,1) .1s forwards}
+  background:radial-gradient(37.5% 45% at 82% 10%,rgba(252,223,166,.75),rgba(252,223,166,0)),
+             radial-gradient(37.5% 45% at 12% 95%,rgba(223,216,255,.9),rgba(223,216,255,0))}
+main{position:relative;width:100%;max-width:857px;display:flex;flex-direction:column;
+  opacity:0;transform:translateY(14px);animation:in .9s cubic-bezier(.2,.7,.2,1) .1s forwards}
 @keyframes in{to{opacity:1;transform:none}}
-.mark{font-size:16px;color:#5A00CD;letter-spacing:.4px}
-h1{font-family:'Domaine',Georgia,serif;font-weight:300;text-transform:uppercase;font-size:clamp(40px,9.6vw,68px);line-height:.98;letter-spacing:-.5px;margin-top:14px}
-h1 span{color:#5A00CD}h1 .l1{color:inherit;white-space:nowrap}
-.sub{font-size:18px;font-weight:300;color:#3A3F44;margin-top:18px;line-height:1.5}
-form{margin-top:36px;display:flex;gap:10px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mark{font-size:20px;color:#5A00CD;letter-spacing:.4px}
+.dots{display:grid;grid-template-columns:repeat(2,11.22px);gap:3.45px}
+.dots i{display:block;width:11.22px;height:11.22px;background:#5A00CD}
+h1{font-family:'Editorial',Georgia,serif;font-weight:200;text-transform:uppercase;color:#222227;
+  font-size:clamp(46px,7.4vw,80px);line-height:.833;letter-spacing:-.5px;margin-top:30px;display:flex;flex-direction:column;gap:.25em}
+h1 span{white-space:nowrap}
+.sub{font-size:20px;font-weight:300;line-height:27px;color:#3B4046;margin-top:34px}
+form{margin-top:40px;display:flex;gap:10px}
 label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-input{flex:1;min-width:0;height:52px;border:1px solid rgba(30,34,38,.22);border-radius:6px;background:rgba(255,255,255,.75);
-  padding:0 18px;font:400 17px 'Mabry',system-ui,sans-serif;color:#1E2226;transition:border-color .3s,box-shadow .3s}
+input{flex:1;min-width:0;height:52px;border:1px solid #D2CBC6;border-radius:6px;background:rgba(255,255,255,.75);
+  padding:0 18px;font:400 18px 'Mabry',system-ui,sans-serif;color:#1E2226;transition:border-color .3s,box-shadow .3s}
+input::placeholder{color:#A9AFB6}
 input:focus{outline:none;border-color:#5A00CD;box-shadow:0 0 0 4px rgba(90,0,205,.12)}
-button{height:52px;padding:0 26px;border:0;border-radius:6px;background:#5A00CD;color:#FFFCF2;font:500 17px 'Mabry',system-ui,sans-serif;
-  cursor:pointer;display:inline-flex;align-items:center;gap:10px;transition:background .3s,transform .3s}
+button{height:52px;padding:0 26px;border:0;border-radius:6px;background:#5A00CD;color:#FFFCF2;font:500 18px 'Mabry',system-ui,sans-serif;
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:background .3s,transform .3s}
 button:hover{background:#4A00A8}
 button:active{transform:scale(.97)}
 button svg{width:18px;height:18px;transition:transform .35s}
 button:hover svg{transform:translateX(3px)}
-.note{margin-top:14px;font-size:15px;color:#A3123A;animation:nudge .45s}
+.note{margin-top:16px;font-size:18px;color:#B05952;animation:nudge .45s}
 @keyframes nudge{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
-.help{margin-top:30px;font-size:15px;font-weight:300;color:#5B6168;line-height:1.6}
+.help{margin-top:46px;font-size:16px;font-weight:300;line-height:24px;color:#777F88;text-align:center}
 .help a{color:#5A00CD;text-underline-offset:3px}
-@media (max-width:480px){form{flex-direction:column}input{flex:none;width:100%}button{justify-content:center}}
+@media (max-width:640px){
+  .mark{font-size:16px}
+  .dots{display:none}
+  h1{margin-top:26px;line-height:.788;gap:12px}
+  .sub{font-size:16px;font-weight:400;line-height:25.5px;color:#3A3F44;margin-top:30px}
+  form{flex-direction:column;margin-top:48px}
+  input{flex:none;width:100%;border-color:rgba(30,34,38,.22);font-size:17px}
+  input::placeholder{color:#8A8F94}
+  button{font-size:17px}
+  .note{margin-top:10px;font-size:16px;color:#AD6E5E;text-align:center}
+  .help{margin-top:42px;font-size:14px;font-weight:400;color:#5B6168;text-align:left}
+}
 @media (prefers-reduced-motion:reduce){main{animation:none;opacity:1;transform:none}.note{animation:none}}
 </style>
 </head>
 <body>
 <main>
-  <div class="mark">(&lt;h1&gt;)</div>
-  <h1><span class="l1">The Folio Edit</span><br><span>By Shree</span></h1>
+  <div class="top"><div class="mark">(&lt;h1&gt;)</div><div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+  <h1><span>The Folio Edit</span><span>By Shree</span></h1>
   <p class="sub">Product Designer with 5+ years of experience. My work is behind this little door, so pop in the password from my note and come on in.</p>
   <form method="post" action="/unlock">
     <label for="pw">Password</label>
     <input id="pw" name="password" type="password" placeholder="Password" autocomplete="current-password" required autofocus>
-    <button type="submit">Enter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <button type="submit">Enter <svg viewBox="0 0 18 18" fill="none" stroke="#FFFCF2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9H14.25M9.75 13.5L14.25 9L9.75 4.5"/></svg></button>
   </form>
   <!--NOTE-->
-  <p class="help">Don’t have it? Say hello at <a href="mailto:shreedotme@gmail.com">shreedotme@gmail.com</a> or on <a href="https://wa.me/971527161547">WhatsApp</a> and I’ll send it right over.</p>
+  <p class="help">Don\u2019t have it? Say hello at <a href="mailto:shreedotme@gmail.com">shreedotme@gmail.com</a> or on <a href="https://wa.me/971527161547">WhatsApp</a> and I\u2019ll send it right over.</p>
 </main>
 </body>
 </html>`;
