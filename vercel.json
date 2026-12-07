@@ -1,3 +1,8 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "headers": [
+    { "source": "/Sreelakshmi_Raghunath_Resume.pdf",
+      "headers": [ { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" },
+                   { "key": "Content-Disposition", "value": "inline; filename=\"Sreelakshmi_Raghunath_Resume.pdf\"" } ] }
+  ]
 }

@@ -4,7 +4,7 @@
    never in this file. Change it there and every old unlock stops working. */
 
 export const config = {
-  matcher: '/((?!og\\.jpg|favicon\\.ico|robots\\.txt|lock/).*)',
+  matcher: '/((?!og\\.jpg|Sreelakshmi_Raghunath_Resume\\.pdf|favicon\\.ico|robots\\.txt|lock/).*)',
 };
 
 const COOKIE = 'folio_key';
