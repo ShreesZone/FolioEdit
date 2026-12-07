@@ -4039,7 +4039,10 @@ html{font-synthesis:none;}
   .stage.on .proof{gap:48px;}
   /* the purple runs past the pin so it still fills the screen once Safari's toolbar tucks away */
   .stage.on .layer{bottom:calc(100svh - 100lvh);}
-  html body #heroSeq .stage.on #qs .q{font-size:clamp(26px,7.6vw,32px) !important; line-height:1.2 !important; margin:0;}
+  html body #heroSeq .stage.on #qs .q{font-size:clamp(22px,6vw,26px) !important; line-height:1.2 !important; margin:0;}
+  /* phones skip the numbers, buttons and lists: the landing ends on the purple statement */
+  html body #heroSeq #proof{display:none !important;}
+  #heroSeq .stage.on{height:280vh;}
   /* the statement flows as one paragraph on a phone instead of breaking into uneven pieces */
   #heroSeq .hs-lead .sl, #heroSeq .hs-lead i{display:inline;}
   #heroSeq .hs-lead .sl:not(:last-child)::after{content:" ";}
@@ -6997,6 +7000,7 @@ html{font-synthesis:none;}
     M.cr=parseFloat(getComputedStyle(card).borderTopLeftRadius)||24;
     var pr=$('#stage .pin').getBoundingClientRect(),lr=lead.getBoundingClientRect();
     M.lx=lr.left-pr.left;M.ly=lr.top-pr.top;M.lw=lr.width;M.lh=lr.height;
+    if(phone){M.lw=vw-48;M.lx=24;M.ly=0;}
     lnText.style.left=M.lx+'px';lnText.style.top=M.ly+'px';lnText.style.width=M.lw+'px';
     lnText.style.transformOrigin='0 0';
     /* phones: rebuild the statement as the lines it actually wraps to, so each
@@ -7004,7 +7008,7 @@ html{font-synthesis:none;}
     if(phone){
       /* on the purple the statement reads larger, so it wraps to a narrower box first */
       var lfs=parseFloat(getComputedStyle(lnText).fontSize)||26;
-      M.pS0=Math.max(1,Math.min(34,Math.max(28,.082*vw))/lfs);
+      M.pS0=Math.max(1,Math.min(28,Math.max(24,.07*vw))/lfs);
       lnText.style.width=Math.min(M.lw,(vw-48)/M.pS0)+'px';
       if(!M.lnSrc)M.lnSrc=lnText.innerHTML;
       var words=[].map.call(lnText.querySelectorAll('.sl'),function(x){return x.textContent}).join(' ').replace(/[ \t\n\r]+/g,' ').trim().split(' ');
@@ -7075,6 +7079,9 @@ html{font-synthesis:none;}
     var p=clamp((scrollY-M.start)/M.len,0,1);
     /* phones: the card's words hold on the full purple for a beat before moving on */
     if(M.phone){var HA=.52,HH=.14,HS=1-HH,ha=HA*HS;p=p<ha?p/HS:(p<ha+HH?HA:(p-HH)/HS);}
+    /* phones end on the statement held on the purple; the whole screen then
+       scrolls away like any other section to bring in the projects */
+    var raw=p;if(M.phone){p=Math.min(1,raw/.8)*.79;layer.style.bottom=raw>=1?'0px':'';}
 
     /* A: the words roll over to the role first, driven straight off the
        scroll, and only then does the block shrink and travel to the top left */
@@ -7156,16 +7163,21 @@ html{font-synthesis:none;}
     });
 
     /* chrome turns light while purple covers the screen */
-    var lt=p>.45&&p<.9;
+    var lt=p>.45&&p<.9,clr=p<1,mv=p>.003&&p<.995;
+    if(M.phone){
+      /* the header stays light until the purple has passed under it */
+      var up=stage.getBoundingClientRect().bottom>72;
+      lt=p>.45&&up;clr=up;mv=raw>.003&&raw<.995;
+    }
     chrome.classList.toggle('light',lt);
     document.body.classList.toggle('hero-light',lt);
-    document.body.classList.toggle('hero-clear',p<1);
-    document.body.classList.toggle('hero-moving',p>.003&&p<.995);
+    document.body.classList.toggle('hero-clear',clr);
+    document.body.classList.toggle('hero-moving',mv);
     document.body.classList.toggle('hero-barless',p>.07);
     if(window.updateChrome)window.updateChrome();
-    stage.classList.toggle('past',p>=.9);
+    stage.classList.toggle('past',M.phone?raw>=1:p>=.9);
     window.heroDark=lt;
-    bar.style.width=(p*100)+'%';
+    bar.style.width=(raw*100)+'%';
   }
 
   var ticking=false;
