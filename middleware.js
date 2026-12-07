@@ -138,7 +138,7 @@ button:hover svg{transform:translateX(3px)}
   .field{flex:none;width:100%}
   input::placeholder{color:#8A8F94}
   button{font-size:17px}
-  .note{margin-top:10px;font-size:16px;color:#AD6E5E;text-align:center}
+  .note{margin-top:10px;font-size:16px;color:#B05952;text-align:center}
   .help{margin-top:42px;font-size:14px;font-weight:400;color:#5B6168;text-align:left}
 }
 @media (prefers-reduced-motion:reduce){main{animation:none;opacity:1;transform:none}.note{animation:none}}
