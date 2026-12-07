@@ -142,3 +142,81 @@
   var queued = false;
   new MutationObserver(function(){ if (queued) return; queued = true; setTimeout(function(){ queued = false; videos(); frames(); }, 400); }).observe(document.documentElement, { childList:true, subtree:true });
 })();
+
+/* purple screens on the landing page: header and footer hide completely,
+   the header comes back while the pointer rests at the top right */
+(function(){
+  if (typeof window.updateChrome !== 'function') return;
+  var base = window.updateChrome, peek = false;
+  window.updateChrome = function(){
+    base.apply(this, arguments);
+    var b = document.body;
+    if (b.classList.contains('hero-light')){
+      b.classList.toggle('fe-peek', peek);
+      if (!peek){ b.classList.add('nav-hide'); b.classList.remove('nav-glass'); }
+      b.classList.add('bar-hide'); b.classList.remove('bar-glass');
+    } else b.classList.remove('fe-peek');
+  };
+  document.addEventListener('mousemove', function(e){
+    var p = e.clientY < 120 && e.clientX > innerWidth - 380;
+    if (p !== peek){ peek = p; window.updateChrome(); }
+  }, { passive:true });
+})();
+
+/* landing page, larger screens: sections glide over the one before,
+   and scrolling settles gently on each viewport */
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+  var wide = function(){ return innerWidth >= 1024; };
+  var home = function(){ return document.body.classList.contains('is-home'); };
+  var ids = ['heroSeq','hmProjects','hmTesti','hmFaq'];
+  function els(){ return ids.map(function(i){ return document.getElementById(i); }); }
+
+  /* slide over: the section being covered drifts slower and fades away */
+  function glide(){
+    var e = els(), vh = innerHeight, on = wide() && home();
+    for (var i = 0; i < e.length - 1; i++){
+      var a = e[i], b = e[i + 1]; if (!a || !b) continue;
+      if (!on){ a.style.transform = ''; a.style.opacity = ''; continue; }
+      var t = b.getBoundingClientRect().top, k = Math.min(1, Math.max(0, (vh - t) / vh));
+      a.style.transform = k > 0 ? 'translate3d(0,' + (k * vh * .3).toFixed(1) + 'px,0)' : '';
+      a.style.opacity = k > 0 ? (1 - k).toFixed(3) : '';
+    }
+  }
+  var gq = false;
+  addEventListener('scroll', function(){ if (!gq){ gq = true; requestAnimationFrame(function(){ gq = false; glide(); }); } }, { passive:true });
+  addEventListener('resize', glide);
+
+  /* gentle snap: when scrolling rests close to a viewport, it settles there */
+  var stage = document.getElementById('stage');
+  function points(){
+    var pts = [], vh = innerHeight;
+    if (stage && stage.offsetParent){
+      var start = stage.getBoundingClientRect().top + scrollY, len = Math.max(1, stage.offsetHeight - vh);
+      [0, .07, .30, .61, .785, 1].forEach(function(p){ pts.push(start + p * len); });
+    }
+    ['hmProjects','hmTesti','hmFaq'].forEach(function(id){
+      var el = document.getElementById(id); if (el) pts.push(el.getBoundingClientRect().top + scrollY);
+    });
+    pts.push(document.documentElement.scrollHeight - vh);
+    return pts;
+  }
+  var idle = 0, anim = 0, busy = false;
+  function cancel(){ if (anim){ cancelAnimationFrame(anim); anim = 0; busy = false; } }
+  ['wheel','touchstart','keydown','mousedown'].forEach(function(ev){ addEventListener(ev, cancel, { passive:true }); });
+  function settle(){
+    if (!wide() || !home() || busy || document.body.classList.contains('nav-open')) return;
+    var y = scrollY, vh = innerHeight, best = null, d = Infinity;
+    points().forEach(function(p){ var x = Math.abs(p - y); if (x < d){ d = x; best = p; } });
+    if (best === null || d < 2 || d > vh * .28) return;
+    var from = y, to = best, t0 = performance.now(), dur = 520;
+    busy = true;
+    (function step(now){
+      var k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      scrollTo(0, from + (to - from) * e);
+      if (k < 1) anim = requestAnimationFrame(step); else { anim = 0; setTimeout(function(){ busy = false; }, 60); }
+    })(t0);
+  }
+  addEventListener('scroll', function(){ if (busy) return; clearTimeout(idle); idle = setTimeout(settle, 160); }, { passive:true });
+})();

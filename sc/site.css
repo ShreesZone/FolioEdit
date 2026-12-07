@@ -86,3 +86,50 @@ html body #hmFaq.hm-sec{padding-bottom:calc(64px + 32px + env(safe-area-inset-bo
 
 /* light protection: pictures and videos can't be dragged out or selected */
 html body img, html body video, html body picture, html body svg image{-webkit-user-drag:none; user-drag:none; -webkit-touch-callout:none; user-select:none; -webkit-user-select:none;}
+
+/* ===== December 7 landing refinements ===== */
+.vh{position:absolute !important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
+/* hero lines are Shree's own artwork: Folio line thin, By Shree line with a centre stroke */
+html body #heroTitle .hl, html body .s3title .hl{display:inline-block; height:.84em; width:auto; vertical-align:-.02em; overflow:visible;}
+html body .hl path.st{vector-effect:non-scaling-stroke; stroke-width:1.5px;}
+html body .hl-m{display:none !important;}
+@media (max-width:767px){
+  html body #heroTitle .hl-d, html body .s3title .hl-d{display:none !important;}
+  html body #heroTitle .hl-m, html body .s3title .hl-m{display:inline-block !important; height:38.3px;}
+  html body .hl path.st{stroke-width:.7px;}
+}
+
+/* strict rule: text always fills its container */
+html body .page :is(p,h1,h2,h3,h4,h5,li,blockquote,figcaption,.hm-slide-sum,.hm-tquote,.hs-lead){max-width:none !important;}
+
+/* landing body copy at the standard body size */
+html body #heroSeq #lead, html body #ln .line{font-size:20px !important; line-height:30px !important; font-weight:400 !important;}
+html body #cardCopy p{font-size:20px !important; line-height:30px !important;}
+html body #qs .q{font-size:20px !important; line-height:30px !important;}
+@media (min-width:768px) and (max-width:1023px){ html body #heroSeq #lead, html body #ln .line, html body #cardCopy p{font-size:19px !important; line-height:29px !important;} }
+@media (max-width:767px){ html body #heroSeq #lead, html body #ln .line, html body #cardCopy p, html body #qs .q{font-size:18px !important; line-height:28px !important;} }
+
+/* about: left and right share the width equally */
+@media (min-width:1024px){ html body #heroSeq .proof{grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;} }
+
+/* FAQ: questions and answers sit on the section's left edge */
+html body .hm-q-head{padding-left:0 !important;}
+html body .hm-q-head:hover{padding-left:10px !important;}
+html body .hm-q-body{padding-left:0 !important; padding-right:0 !important;}
+/* FAQ always keeps its gap above the footer, closed or open */
+html body #hmFaq.hm-sec{padding-bottom:calc(128px + env(safe-area-inset-bottom,0px)) !important;}
+
+/* purple screens: both bars step away, the header peeks back at the top right */
+body.hero-light:not(.fe-peek) #chrome{opacity:0; transition:opacity .3s;}
+
+/* landing sections are one viewport each on larger screens */
+@media (min-width:1024px){
+  html body.is-home #hmProjects, html body.is-home #hmTesti, html body.is-home #hmFaq{min-height:100vh; min-height:100svh; display:flex; flex-direction:column; justify-content:center; position:relative;}
+  html body.is-home #hmTesti, html body.is-home #hmFaq{z-index:1;}
+  html body.is-home #hmProjects{z-index:1;}
+}
+@media (max-width:767px){
+  /* the widest phone line (Product Designer, 402 units) always fits the screen; the pair keeps one size */
+  html body #heroTitle .rl-b .hl-m, html body .s3title .hl-m{height:min(38.3px, calc((100vw - 48px) * .1001)) !important;}
+  html body #heroTitle .rl-a .hl-m{height:min(38.3px, calc((100vw - 48px) * .1301)) !important;}
+}
