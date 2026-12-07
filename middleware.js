@@ -117,6 +117,18 @@ button:hover{background:#4A00A8}
 button:active{transform:scale(.97)}
 button svg{width:18px;height:18px;transition:transform .35s}
 button:hover svg{transform:translateX(3px)}
+.field{position:relative;flex:1;min-width:0;display:flex}
+.field input{padding-right:56px}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:40px;height:40px;padding:0;border:0;border-radius:6px;background:transparent;
+  color:#7C3BFF;cursor:pointer;display:grid;place-items:center;transition:background .3s}
+.eye:hover{background:rgba(90,0,205,.08)}
+.eye:active{transform:translateY(-50%) scale(.94)}
+.eye svg{position:absolute;width:34px;height:34px;transition:opacity .3s,transform .4s}
+.eye svg path{stroke:currentColor;stroke-width:2.64;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.eye .open{opacity:0;transform:scale(.72)}
+.eye[aria-pressed="true"] .shut{opacity:0;transform:scale(.72)}
+.eye[aria-pressed="true"] .open{opacity:1;transform:none}
+.eye:focus-visible{outline:2px solid #5A00CD;outline-offset:2px}
 .note{margin-top:16px;font-size:18px;color:#B05952;animation:nudge .45s}
 @keyframes nudge{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
 .help{margin-top:46px;font-size:16px;font-weight:300;line-height:24px;color:#777F88;text-align:center}
@@ -128,6 +140,7 @@ button:hover svg{transform:translateX(3px)}
   .sub{font-size:16px;font-weight:400;line-height:25.5px;color:#3A3F44;margin-top:30px}
   form{flex-direction:column;margin-top:48px}
   input{flex:none;width:100%;border-color:rgba(30,34,38,.22);font-size:17px}
+  .field{flex:none;width:100%}
   input::placeholder{color:#8A8F94}
   button{font-size:17px}
   .note{margin-top:10px;font-size:16px;color:#AD6E5E;text-align:center}
@@ -143,11 +156,16 @@ button:hover svg{transform:translateX(3px)}
   <p class="sub">Product Designer with 5+ years of experience. My work is behind this little door, so pop in the password from my note and come on in.</p>
   <form method="post" action="/unlock">
     <label for="pw">Password</label>
-    <input id="pw" name="password" type="password" placeholder="Password" autocomplete="current-password" required autofocus>
+    <div class="field"><input id="pw" name="password" type="password" placeholder="Password" autocomplete="current-password" required autofocus><button type="button" class="eye" id="eye" aria-label="Show password" aria-pressed="false"><svg class="shut" viewBox="0 0 52.753 52.753" fill="none"><path d="M31.2754 36.9273L30.0059 31.2124"/><path d="M8.41568 19.3428C9.73161 22.9489 12.1244 26.0633 15.2699 28.2638C18.4153 30.4643 22.1613 31.6446 26 31.6446C29.8388 31.6446 33.5847 30.4643 36.7301 28.2638C39.8756 26.0633 42.2684 22.9489 43.5843 19.3428"/><path d="M40.0673 31.6517L37.0323 28.0469"/><path d="M11.9326 31.6517L14.9676 28.0469"/><path d="M20.7247 36.9273L21.9943 31.2124"/></svg><svg class="open" viewBox="0 0 52.753 52.753" fill="none"><g transform="translate(-128,0)"><path d="M136.424 25.7649C136.277 26.1597 136.277 26.5939 136.424 26.9887C137.851 30.4496 140.274 33.4087 143.385 35.4909C146.496 37.5732 150.155 38.6847 153.899 38.6847C157.642 38.6847 161.302 37.5732 164.413 35.4909C167.524 33.4087 169.947 30.4496 171.374 26.9887C171.521 26.5939 171.521 26.1597 171.374 25.7649C169.947 22.304 167.524 19.3449 164.413 17.2627C161.302 15.1804 157.642 14.0688 153.899 14.0688C150.155 14.0688 146.496 15.1804 143.385 17.2627C140.274 19.3449 137.851 22.304 136.424 25.7649Z"/><path d="M153.899 31.6517C156.812 31.6517 159.174 29.2898 159.174 26.3764C159.174 23.4629 156.812 21.1011 153.899 21.1011C150.985 21.1011 148.624 23.4629 148.624 26.3764C148.624 29.2898 150.985 31.6517 153.899 31.6517Z"/></g></svg></button></div>
     <button type="submit">Enter <svg viewBox="0 0 18 18" fill="none" stroke="#FFFCF2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9H14.25M9.75 13.5L14.25 9L9.75 4.5"/></svg></button>
   </form>
   <!--NOTE-->
   <p class="help">Don\u2019t have it? Say hello at <a href="mailto:shreedotme@gmail.com">shreedotme@gmail.com</a> or on <a href="https://wa.me/971527161547">WhatsApp</a> and I\u2019ll send it right over.</p>
 </main>
+<script>
+(function(){var b=document.getElementById('eye'),i=document.getElementById('pw');
+b.addEventListener('click',function(){var show=i.type==='password';i.type=show?'text':'password';
+b.setAttribute('aria-pressed',show);b.setAttribute('aria-label',show?'Hide password':'Show password');i.focus();});})();
+</script>
 </body>
 </html>`;
