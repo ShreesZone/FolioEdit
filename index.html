@@ -4086,11 +4086,20 @@ html{font-synthesis:none;}
   .hs-mrx{opacity:0; transform:translate3d(48px,0,0); transition:opacity .8s var(--ease), transform .9s var(--ease);}
   .hs-mrx.hs-mr-in{opacity:1; transform:none;}
   .hs-px{will-change:transform;}
+  /* no header on phones: the capsule at the bottom carries the menu */
+  html body .global-header{display:none !important;}
+  html body .hm-wave{z-index:auto;}
+  .hm-wave::before,.hm-wave::after{content:none !important;}
   html body #hmProjects .hm-sec-head{margin-bottom:12px !important;}
 
   /* ---------- the calm label and value rows: services on the landing, and About ---------- */
-  .hm-services{display:grid; position:relative; z-index:0; grid-template-columns:36% 1fr; column-gap:16px; row-gap:48px;
-    padding:120px 24px 112px; margin:0;}
+  .stage.on .hm-services{display:grid; z-index:1; visibility:hidden; align-content:start; grid-template-columns:36% 1fr;
+    column-gap:16px; row-gap:40px; padding:88px 24px 0; margin:0; box-sizing:border-box;}
+  /* one size throughout, Domaine Regular and Medium */
+  html body .hm-services .am-k{font-family:'Domaine',serif; font-weight:400; font-size:20px; line-height:28px; color:#6B6670; letter-spacing:0;}
+  html body .hm-services .am-list li{font-family:'Domaine',serif; font-weight:500; font-size:20px; line-height:28px; color:#1E2226; letter-spacing:0;}
+  html body .hm-services .am-list li + li{margin-top:12px;}
+  html body .hm-services .am-list li span{display:block; font-family:'Domaine',serif !important; font-weight:400; font-size:20px; line-height:28px; color:#6B6670; margin-top:0;}
   .am-k{margin:0; font-family:var(--sans); font-size:15px; line-height:24px; font-weight:400; color:#6B6670; letter-spacing:.01em;}
   .am-v{margin:0; padding:0; list-style:none;}
   .am-list li{font-family:var(--f-dom); font-weight:300; font-size:24px; line-height:32px; color:#1E2226; letter-spacing:-.01em;}
@@ -4101,17 +4110,23 @@ html{font-synthesis:none;}
   .am-v p{margin:0; font-family:var(--sans); font-size:18px; line-height:28px; color:#1E2226;}
   .am-links a{color:var(--p-500,#5A00CD); text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1px;}
 
-  #page-aboutm.active{display:block; padding:132px 24px 120px; box-sizing:border-box; min-height:100vh;}
-  .am-top{display:flex; flex-direction:column; gap:20px;}
-  .am-intro{margin:0; font-family:var(--f-dom); font-weight:300; font-size:30px; line-height:40px; letter-spacing:-.015em; color:#1E2226; text-wrap:pretty;}
-  .am-quote{margin:112px 0; padding:0; text-align:center;}
-  .am-mark{display:block; font-family:var(--f-old); font-size:40px; line-height:24px; color:var(--p-500,#5A00CD);}
-  .am-quote p{margin:12px auto 0; max-width:300px; font-family:var(--f-old); font-weight:200; font-size:24px; line-height:32px; color:#1E2226; text-wrap:balance;}
-  .am-rows{display:flex; flex-direction:column; gap:56px;}
+  #page-aboutm.active{display:block; padding:72px 24px 120px; box-sizing:border-box; min-height:100vh;}
+  .am-top{display:flex; flex-direction:column; gap:16px;}
+  .am-intro{margin:0; font-family:'Domaine',serif; font-weight:400; font-size:28px; line-height:36px; letter-spacing:-.01em; color:#1E2226; text-wrap:pretty;}
+  .am-bio{margin:0; font-family:'Domaine',serif; font-weight:400; font-size:20px; line-height:28px; color:#6B6670;}
+  .am-rows{display:flex; flex-direction:column; gap:40px; margin-top:64px;}
   .am-row{display:grid; grid-template-columns:36% 1fr; column-gap:16px; align-items:start;}
-  .am-row.am-stack{grid-template-columns:1fr; row-gap:12px;}
-  .am-stack .am-v p{font-size:20px; line-height:30px;}
-  .am-ctas{display:flex; flex-direction:column; gap:12px; margin-top:96px;}
+  .am-row.am-stack{grid-template-columns:1fr; row-gap:8px;}
+  /* About shares the services type: one size, Domaine Regular and Medium */
+  html body #page-aboutm .am-k{font-family:'Domaine',serif; font-weight:400; font-size:20px; line-height:28px; color:#6B6670; letter-spacing:0;}
+  html body #page-aboutm .am-list li{font-family:'Domaine',serif; font-weight:500; font-size:20px; line-height:28px; color:#1E2226; letter-spacing:0;}
+  html body #page-aboutm .am-list li + li{margin-top:12px;}
+  html body #page-aboutm .am-list li span{display:block; font-family:'Domaine',serif !important; font-weight:400; font-size:20px; line-height:28px; color:#6B6670; margin-top:0;}
+  html body #page-aboutm .am-cols{display:grid; grid-template-columns:1fr 1fr; column-gap:16px; row-gap:4px;}
+  html body #page-aboutm .am-cols li + li{margin-top:0;}
+  .am-quote{margin:72px 0 0; padding:0;}
+  .am-quote p{margin:0; font-family:'Domaine',serif; font-weight:400; font-size:28px; line-height:36px; color:#5A00CD; text-wrap:balance;}
+  .am-ctas{display:flex; flex-direction:column; gap:12px; margin-top:40px;}
   .am-ctas .hs-btn{display:flex; justify-content:center; width:100%; box-sizing:border-box;}
   /* FAQ answers ease in as their row opens */
   .hm-q-body{opacity:0; transform:translate3d(0,-6px,0); transition:opacity .45s ease .12s, transform .6s var(--ease);}
@@ -4119,7 +4134,7 @@ html{font-synthesis:none;}
   html body #heroSeq .stage.on #qs .q{font-size:clamp(22px,6vw,26px) !important; line-height:1.2 !important; margin:0;}
   /* phones skip the numbers, buttons and lists: the landing ends on the purple statement */
   html body #heroSeq #proof{display:none !important;}
-  #heroSeq .stage.on{height:430vh;}
+  #heroSeq .stage.on{height:400vh;}
 
   /* the hero title fills the content width, ink to ink */
   html body #heroSeq #heroTitle{font-size:calc((100vw - 48px) * .1284) !important;}
@@ -4495,6 +4510,20 @@ html{font-synthesis:none;}
       </h1>
     </section>
 
+    <!-- phones: what I do, waiting under the colour and revealed in place as it bleeds away -->
+    <section class="scene hm-services" id="hmServices" aria-label="Services">
+      <p class="am-k">Services</p>
+      <ul class="am-v am-list">
+        <li>Product Design <span>(Web &amp; App, iOS &amp; Android)</span></li>
+        <li>Interaction Design</li>
+        <li>UX Consulting <span>(Behavioural Design &amp; Gamification)</span></li>
+      </ul>
+      <p class="am-k">Open to</p>
+      <ul class="am-v am-list">
+        <li>Senior Product Designer Roles <span>Remote or Hybrid (UAE)</span></li>
+      </ul>
+    </section>
+
     <!-- purple layer that the card grows into -->
     <div id="layer" class="layer" aria-hidden="true"></div>
     <!-- phones: the dusk gradient that washes in under the question -->
@@ -4563,20 +4592,6 @@ html{font-synthesis:none;}
   </div>
 
   <!-- ============ 04  FEATURED PROJECTS ============ -->
-  <!-- phones: what I do, set calm and airy right after the hero -->
-  <section class="hm-services" id="hmServices" aria-label="Services">
-    <p class="am-k">Services</p>
-    <ul class="am-v am-list">
-      <li>Product Design <span>(Web &amp; App, iOS &amp; Android)</span></li>
-      <li>Interaction Design</li>
-      <li>UX Consulting <span>(Behavioural Design &amp; Gamification)</span></li>
-    </ul>
-    <p class="am-k">Open to</p>
-    <ul class="am-v am-list">
-      <li>Senior Product Designer Roles <span>Remote or Hybrid (UAE)</span></li>
-    </ul>
-  </section>
-
   <section class="hm-sec hm-projects" id="hmProjects">
     <div class="hm-sec-head">
       <span class="hm-pill">Selected work</span>
@@ -5161,18 +5176,10 @@ html{font-synthesis:none;}
   <section class="am-top">
     <p class="am-k reveal">About</p>
     <h1 class="am-intro reveal">Hey there, I&#8217;m Sreelakshmi, though most people call me Shree, a product designer with a fintech base, building experiences that save users time and make businesses more money, across whatever industry I land in.</h1>
+    <p class="am-bio reveal">It&#8217;s been five years as a Product Designer, built on two years of graphic design and three years of freelance work before that.</p>
   </section>
 
-  <blockquote class="am-quote reveal">
-    <span class="am-mark" aria-hidden="true">&#8220;</span>
-    <p>I study how people handle money and time, to build products that make both a little easier to live with&nbsp;:)</p>
-  </blockquote>
-
   <section class="am-rows" aria-label="At a glance">
-    <div class="am-row am-stack reveal">
-      <p class="am-k">Experience</p>
-      <div class="am-v"><p>It&#8217;s been five years as a Product Designer, built on two years of graphic design and three years of freelance work before that.</p></div>
-    </div>
     <div class="am-row reveal">
       <p class="am-k">Services</p>
       <ul class="am-v am-list">
@@ -5181,47 +5188,53 @@ html{font-synthesis:none;}
         <li>UX Consulting <span>(Behavioural Design &amp; Gamification)</span></li>
       </ul>
     </div>
-    <div class="am-row reveal">
-      <p class="am-k">Specialisation</p>
-      <ul class="am-v am-list"><li>Fintech</li></ul>
-    </div>
-    <div class="am-row reveal">
-      <p class="am-k">Industries served</p>
-      <ul class="am-v am-list am-sm">
-        <li>Fintech</li><li>Legal and government</li><li>Education</li><li>Membership and lifestyle</li><li>Health and wellness</li><li>Entertainment</li>
+
+    <div class="am-row am-stack reveal">
+      <p class="am-k">Clients I&#8217;ve worked with</p>
+      <ul class="am-v am-list am-cols">
+        <li>ADCB</li><li>Edenred</li><li>Hoxton Wealth</li><li>Microsoft</li><li>Fitness First</li><li>Mubadala</li><li>Dubai Airport Freezone</li><li>Emirates School Establishment</li><li>StarClubs</li><li>Hypsway</li><li>Zynga</li><li>Gravitas</li>
       </ul>
     </div>
+
     <div class="am-row reveal">
-      <p class="am-k">Skills</p>
-      <ul class="am-v am-list am-sm">
-        <li>UX Research</li><li>User Flow and Journey Mapping</li><li>Intuitive UI Designing</li><li>Design System</li><li>Product Discovery and Strategy</li>
+      <p class="am-k">Experience</p>
+      <ul class="am-v am-list">
+        <li>Hoxton Wealth Management <span>Product Designer, 2026 to now</span></li>
+        <li>Gravitas <span>Product Designer, 2025 to 2026</span></li>
+        <li>Edenred <span>Product Designer, 2024 to 2025</span></li>
+        <li>Multiple companies and projects <span>Product Designer, 2021 to 2024</span></li>
+        <li>Zynga <span>UI/UX Designer, 2020 to 2021</span></li>
       </ul>
     </div>
+
     <div class="am-row reveal">
-      <p class="am-k">Tools</p>
-      <ul class="am-v am-list am-sm">
-        <li>Figma</li><li>Framer</li><li>Miro</li><li>Claude</li><li>Adobe Suite</li><li>Vercel</li>
+      <p class="am-k">Education</p>
+      <ul class="am-v am-list">
+        <li>Master of Design <span>National Institute of Fashion Technology, 2020</span></li>
+        <li>BA in Communicative English <span>St. Teresa&#8217;s College, 2017</span></li>
       </ul>
     </div>
-    <div class="am-row reveal">
-      <p class="am-k">Currently learning</p>
-      <ul class="am-v am-list am-sm"><li>UI Mastery at DesignLab</li></ul>
-    </div>
+
     <div class="am-row reveal">
       <p class="am-k">Open to</p>
-      <ul class="am-v am-list am-sm">
-        <li>Full time: Remote</li><li>Hybrid (Dubai)</li><li>Also open to remote consulting</li>
+      <ul class="am-v am-list">
+        <li>Senior Product Designer Roles <span>Remote or Hybrid (UAE)</span></li>
       </ul>
     </div>
+
     <div class="am-row reveal">
       <p class="am-k">Reach out</p>
-      <ul class="am-v am-list am-sm am-links">
-        <li><a href="mailto:shreedotme@gmail.com">shreedotme@gmail.com</a></li>
+      <ul class="am-v am-list am-links">
+        <li><a href="mailto:shreedotme@gmail.com">Email</a></li>
         <li><a href="https://www.linkedin.com/in/sreelakshmi-raghunath" target="_blank" rel="noopener">LinkedIn</a></li>
-        <li><a href="/Sreelakshmi_Raghunath_Resume.pdf" target="_blank" rel="noopener">Download my resume</a></li>
+        <li><a href="/Sreelakshmi_Raghunath_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
       </ul>
     </div>
   </section>
+
+  <blockquote class="am-quote reveal">
+    <p>I study how people handle money and time, to build products that make both a little easier to live with&nbsp;:)</p>
+  </blockquote>
 
   <div class="am-ctas reveal">
     <a class="hs-btn hs-btn-primary" href="#" data-nav="work">View my work</a>
@@ -7144,7 +7157,7 @@ html{font-synthesis:none;}
   var root=document.documentElement;
   var $=function(s){return document.querySelector(s)};
   var stage=$('#stage'),title=$('#heroTitle'),rolls=[].slice.call(document.querySelectorAll('#heroTitle .rl-in')),stats=$('#heroSeq .stats'),card=$('#card'),cardCopy=$('#cardCopy'),
-      layer=$('#layer'),layerG=$('#layerG'),ctxP=$('#ctxP'),pin=$('#stage .pin'),wash=$('#stage .hs-wash'),qs=$('#qs'),ln=$('#ln'),lnText=$('#ln .line'),lead=$('#lead'),proof=$('#proof'),chrome=$('#chrome'),
+      layer=$('#layer'),layerG=$('#layerG'),ctxP=$('#ctxP'),pin=$('#stage .pin'),wash=$('#stage .hs-wash'),svcP=$('#hmServices'),qs=$('#qs'),ln=$('#ln'),lnText=$('#ln .line'),lead=$('#lead'),proof=$('#proof'),chrome=$('#chrome'),
       bar=$('#prog i'),cta=$('#cta'),loader=$('#loader');
   var items=[].slice.call(document.querySelectorAll('[data-rv]'));
   var mq=matchMedia('(prefers-reduced-motion: reduce)');
@@ -7215,7 +7228,7 @@ html{font-synthesis:none;}
     fitTitle(phone);
     var vw=innerWidth,vh=phone?($('#stage .pin').offsetHeight||innerHeight):innerHeight;
     title.style.transform='none';
-    var targetTop=phone?88:clamp(.076*vw,130,200);
+    var targetTop=phone?56:clamp(.076*vw,130,200);
     M.phone=phone;
     M.dy=targetTop-title.offsetTop;
     M.R=phone?1:.46;                            /* 4.05vw title over 8.8vw title; phones keep it readable */
@@ -7266,7 +7279,8 @@ html{font-synthesis:none;}
     }
     /* the proof screen is taller than a phone, so the page leaves room for the rest of it once the pin lets go */
     /* phones: the projects start rising in just as the colour finishes dissolving */
-    stage.style.marginBottom=phone?(-vh)+'px':'';
+    /* phones: the projects begin just under Open to, so the screen the colour leaves behind is already complete */
+    if(phone){var sl=svcP.lastElementChild,sb=sl?sl.offsetTop+sl.offsetHeight:0;stage.style.marginBottom=(-Math.max(0,vh-sb-40))+'px'}else stage.style.marginBottom='';
     M.start=stage.getBoundingClientRect().top+scrollY;
     M.len=Math.max(1,stage.offsetHeight-vh);
     M.S=.22*Math.max(vw,vh);
@@ -7357,12 +7371,12 @@ html{font-synthesis:none;}
     ctxP.style.visibility='hidden';
 
     /* the gradient washes in under the question */
-    var g=E(seg(p,.44,.53)),m=seg(p,.72,1);
+    var g=E(seg(p,.44,.53)),m=seg(p,.68,.99);
     layerG.style.opacity=g.toFixed(3);
     layerG.style.visibility=(g>0&&m<1)?'visible':'hidden';
 
     /* the question inks in alone in the middle, then rises to make room */
-    var qi=seg(p,.45,.51),qo=E(seg(p,.53,.58)),out=seg(p,.70,.75);
+    var qi=seg(p,.45,.51),qo=E(seg(p,.53,.58)),out=seg(p,.67,.71);
     var gT=M.qh+M.gap+M.lh*M.S0,gTop=Math.max(96,(VH-gT)/2);
     var qAlone=(VH-M.qh)/2-M.qTop,qGroup=gTop-M.qTop;
     var qv=qi>0&&out<1;
@@ -7391,6 +7405,7 @@ html{font-synthesis:none;}
     pin.style.background=m>0?'transparent':'';
     wash.style.opacity=m>0?(1-seg(m,0,.55)).toFixed(3):'';
     proof.style.visibility='hidden';
+    svcP.style.visibility=p>.53?'visible':'hidden';
   }
 
   /* ---------- the timeline, driven by scroll ---------- */
@@ -7400,7 +7415,7 @@ html{font-synthesis:none;}
     /* phones: the card's words hold on the full purple for a beat before moving on */
     if(M.phone){
       /* two held beats: the card's words, and a longer one on the statement so it can be read */
-      var holds=[[.66,.2]],HS=1,acc=0,pp=0,q=null;
+      var holds=[[.66,.1]],HS=1,acc=0,pp=0,q=null;
       holds.forEach(function(h){HS-=h[1]});
       for(var hi=0;hi<holds.length&&q===null;hi++){
         var hs=acc+(holds[hi][0]-pp)*HS;
@@ -7534,11 +7549,9 @@ html{font-synthesis:none;}
       if(wave){
         /* nothing reaches above the wave's own top edge; the swells wait below
            and rise quickly into place as the testimonials come up */
-        var t=wave.getBoundingClientRect().top,k=Math.max(0,Math.min(1,(vh*.92-t)/(vh*.42)));
-        k=k*k*(3-2*k);
-        wave.style.setProperty('--w0',((1-k)*70).toFixed(1)+'px');
-        wave.style.setProperty('--w1',((1-k)*140).toFixed(1)+'px');
-        wave.style.setProperty('--w2',((1-k)*230).toFixed(1)+'px');
+        /* the wave background simply drifts up a little faster than the page */
+        var t=wave.getBoundingClientRect().top;
+        wave.style.setProperty('--w0',Math.max(-160,Math.min(160,t*.18)).toFixed(1)+'px');
       }
     }
     addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(px)}},{passive:true});
@@ -7605,11 +7618,16 @@ html{font-synthesis:none;}
 <button class="fab-back" id="fabBack" type="button" aria-label="Back to Case Studies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
 <!-- phones: one capsule for the contact links and back to top -->
 <div class="dock" id="dock">
-  <nav class="dock-menu" id="dockMenu" aria-label="Contact options">
-    <a href="https://www.linkedin.com/in/sreelakshmi-raghunath" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="mailto:shreedotme@gmail.com">Email</a>
-    <a href="/Sreelakshmi_Raghunath_Resume.pdf" target="_blank" rel="noopener">Resume</a>
-    <a href="#" data-nav="contact">Book a call</a>
+  <nav class="dock-menu" id="dockMenu" aria-label="Menu">
+    <a href="#" data-nav="home" class="dock-home" style="--i:5">Home</a>
+    <a href="#" data-nav="work" style="--i:4">Case Studies</a>
+    <a href="#" data-nav="about" style="--i:3">About</a>
+    <a href="#" data-nav="contact" style="--i:2">Book a call</a>
+    <div class="dock-links" style="--i:1">
+      <a href="https://www.linkedin.com/in/sreelakshmi-raghunath" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:shreedotme@gmail.com">Email</a>
+      <a href="/Sreelakshmi_Raghunath_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    </div>
     <p class="dock-c">TheFolioEdit_ByShree &#169;2026</p>
   </nav>
   <div class="dock-pill">
@@ -7645,7 +7663,7 @@ html{font-synthesis:none;}
   .dock.up .dock-up{width:48px; opacity:1;}
 
   /* the options rise out of the capsule, one after another */
-  .dock-menu{display:flex; flex-direction:column; align-items:stretch; width:216px; margin-bottom:10px; border-radius:22px; overflow:hidden;
+  .dock-menu{display:flex; flex-direction:column; align-items:stretch; width:248px; margin-bottom:10px; border-radius:22px; overflow:hidden;
     background:#170040; box-shadow:0 18px 40px -16px rgba(23,0,64,.6);
     clip-path:inset(100% 0 0 0 round 22px); opacity:0; pointer-events:none;
     transition:clip-path .55s cubic-bezier(.22,1,.36,1), opacity .25s ease;}
@@ -7655,11 +7673,14 @@ html{font-synthesis:none;}
     border-bottom:1px solid rgba(255,252,242,.12); opacity:0; transform:translate3d(0,14px,0);
     transition:opacity .35s ease, transform .5s cubic-bezier(.22,1,.36,1), background .2s;}
   .dock-menu a:active{background:rgba(255,252,242,.08);}
-  .dock.open .dock-menu a{opacity:1; transform:none;}
-  .dock.open .dock-menu a:nth-child(4){transition-delay:.05s}
-  .dock.open .dock-menu a:nth-child(3){transition-delay:.1s}
-  .dock.open .dock-menu a:nth-child(2){transition-delay:.15s}
-  .dock.open .dock-menu a:nth-child(1){transition-delay:.2s}
+  .dock.open .dock-menu a{opacity:1; transform:none; transition-delay:calc(var(--i,0) * 45ms);}
+  .dock.on-home .dock-home{display:none;}
+  /* the three outside links share one quiet row */
+  .dock-links{display:flex; justify-content:center; gap:4px; padding:4px 8px 0; opacity:0; transform:translate3d(0,14px,0);
+    transition:opacity .35s ease, transform .5s cubic-bezier(.22,1,.36,1);}
+  .dock.open .dock-links{opacity:1; transform:none; transition-delay:calc(var(--i,0) * 45ms);}
+  .dock .dock-links a{border:0; padding:0 10px; line-height:44px; font-size:12px; letter-spacing:.06em; color:rgba(255,252,242,.78); opacity:1; transform:none;}
+  .dock-c{padding-top:4px !important;}
   .dock-c{margin:0; padding:12px 16px 14px; text-align:center; color:rgba(255,252,242,.6); font-family:'Mabry Pro',sans-serif; font-size:12px; letter-spacing:.02em;}
 }
 @media (max-width:767px) and (prefers-reduced-motion:reduce){
@@ -7675,15 +7696,16 @@ html{font-synthesis:none;}
   /* on the home page it waits until the opening screens are done; elsewhere after a little reading */
   function allowed(){
     if(innerWidth>=768)return false;
-    if(onHome()&&stage){return stage.getBoundingClientRect().bottom<innerHeight*.5}
-    return scrollY>innerHeight*.35;
+    if(onHome()&&stage){return stage.getBoundingClientRect().bottom<innerHeight*.9}
+    /* with no header on phones, other pages keep the menu within reach from the top */
+    return true;
   }
   function setOpen(o){dock.classList.toggle('open',o);plus.setAttribute('aria-expanded',o?'true':'false');plus.setAttribute('aria-label',o?'Close contact options':'Open contact options')}
   function show(v){dock.classList.toggle('show',v);if(!v)setOpen(false)}
   function tick(){
     tk=false;
     var y=scrollY,dy=y-lastY;lastY=y;
-    var ok=allowed();
+    var ok=allowed();dock.classList.toggle('on-home',onHome());
     var upOn=ok&&y>innerHeight*1.2;dock.classList.toggle('up',upOn);up.tabIndex=upOn?0:-1;
     if(!ok){show(false);return}
     if(dock.classList.contains('open'))return;
@@ -7694,6 +7716,8 @@ html{font-synthesis:none;}
   addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(tick)}},{passive:true});
   plus.addEventListener('click',function(e){e.stopPropagation();setOpen(!dock.classList.contains('open'))});
   up.addEventListener('click',function(e){e.stopPropagation();setOpen(false);if(window.siteScrollTo)window.siteScrollTo(0);else scrollTo({top:0,behavior:'smooth'})});
+  /* the site's own About handler catches that click first, so close on the press instead */
+  dock.querySelectorAll('.dock-menu a').forEach(function(a){a.addEventListener('pointerup',function(){setTimeout(function(){setOpen(false)},120)})});
   dock.querySelectorAll('.dock-menu a').forEach(function(a){a.addEventListener('click',function(e){
     setOpen(false);
     if(a.dataset.nav){e.preventDefault();e.stopPropagation();if(window.siteGoTo)window.siteGoTo(a.dataset.nav)}
