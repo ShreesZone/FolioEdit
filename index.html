@@ -8186,5 +8186,24 @@ html{font-synthesis:none;}
 <script src="sc/sc2.js"></script>
 <script src="sc/lightbox.js"></script>
 <script src="sc/site.js"></script>
+<style>
+/* =================================================================
+   Web landing: one body size from "In simple words?" to the end of
+   About, the same as the FAQ questions. Nothing bigger or smaller.
+   ================================================================= */
+@media (min-width:768px){
+  :root{--web-body:clamp(16px,1.3vw,21px); --web-body-lh:1.5;}
+  html body #heroSeq #qs .q,
+  html body #heroSeq #ln .line,
+  html body #heroSeq #lead,
+  html body #heroSeq #cardCopy p,
+  html body #heroSeq .side h3,
+  html body #heroSeq .proof .side p,
+  html body #heroSeq .proof .side .it{font-size:var(--web-body) !important; line-height:var(--web-body-lh) !important;}
+  html body .hm-q-head,
+  html body .hm-q-body,
+  html body .hm-q-body *{font-size:var(--web-body) !important;}
+}
+</style>
 </body>
 </html>
