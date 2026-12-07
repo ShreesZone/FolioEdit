@@ -4023,6 +4023,13 @@ html{font-synthesis:none;}
 @media (max-width:767px) and (prefers-reduced-motion:reduce){ .fab-back{transition:opacity .2s linear;} .fab-back.pop{animation:none;} }
 </style>
 <style>
+.hs-wash{display:none;}
+@keyframes hsWashIn{from{opacity:0}to{opacity:1}}
+@keyframes hsDriftA{0%{transform:translate3d(-4%,-3%,0) rotate(-4deg) scale(1)}50%{transform:translate3d(3%,2%,0) rotate(2deg) scale(1.08)}100%{transform:translate3d(6%,-2%,0) rotate(6deg) scale(1.02)}}
+@keyframes hsDriftB{0%{transform:translate3d(5%,4%,0) scale(1.06)}50%{transform:translate3d(-3%,-1%,0) scale(.98)}100%{transform:translate3d(-6%,3%,0) scale(1.1)}}
+@media (prefers-reduced-motion:reduce){.hs-wash,.hs-wash i{animation:none !important}.hs-mr{opacity:1 !important;transform:none !important}}
+</style>
+<style>
 /* =================================================================
    Phone: the landing plays as the pinned sequence, like the web.
    The title rolls to the role and settles top left, the card slides
@@ -4038,11 +4045,50 @@ html{font-synthesis:none;}
     padding-top:112px; padding-bottom:64px;}
   .stage.on .proof{gap:48px;}
   /* the purple runs past the pin so it still fills the screen once Safari's toolbar tucks away */
-  .stage.on .layer{bottom:calc(100svh - 100lvh);}
+  /* it also carries a soft feather below, out of sight while pinned, so the purple
+     bleeds into the cream like watercolour as the screen scrolls away */
+  .stage.on .layer{bottom:calc(100svh - 100lvh - 120px);
+    -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 120px),transparent);
+    mask-image:linear-gradient(to bottom,#000 calc(100% - 120px),transparent);}
+  html body #hmProjects.hm-sec{padding-top:calc(155px + (100lvh - 100svh)) !important;}
+  /* FAQ answers ease in as their row opens */
+  .hm-q-body{opacity:0; transform:translate3d(0,-6px,0); transition:opacity .45s ease .12s, transform .6s var(--ease);}
+  .hm-q.open .hm-q-body{opacity:1; transform:none;}
   html body #heroSeq .stage.on #qs .q{font-size:clamp(22px,6vw,26px) !important; line-height:1.2 !important; margin:0;}
   /* phones skip the numbers, buttons and lists: the landing ends on the purple statement */
   html body #heroSeq #proof{display:none !important;}
   #heroSeq .stage.on{height:280vh;}
+
+  /* the hero title fills the content width, ink to ink */
+  html body #heroSeq #heroTitle{font-size:calc((100vw - 48px) * .1284) !important;}
+  html body #heroSeq #heroTitle .rl-a .hl-m{height:calc((100vw - 48px) * .13145) !important;}
+  html body #heroSeq #heroTitle .rl-b .hl-m{height:calc((100vw - 48px) * .1007) !important;}
+  html body #heroSeq #heroTitle .sub{font-size:max(16px,.34em) !important;}
+
+  /* the hero wash: the same three colours as the page, drifting like air */
+  .stage.on .pin{background:#FFFCF2;}
+  .stage.on .hs-wash{display:block; position:absolute; inset:0; z-index:0; overflow:hidden; pointer-events:none;
+    animation:hsWashIn 1.6s var(--ease) both;}
+  .hs-wash i{position:absolute; inset:-25%; will-change:transform;}
+  .hs-wash i:nth-child(1){
+    background:
+      radial-gradient(40% 37% at 26% 33%,rgba(214,196,238,.8) 0%,rgba(214,196,238,0) 70%),
+      radial-gradient(37% 40% at 46% 34%,rgba(236,206,190,.85) 0%,rgba(236,206,190,0) 72%);
+    animation:hsDriftA 16s ease-in-out infinite alternate;}
+  .hs-wash i:nth-child(2){
+    background:
+      radial-gradient(27% 27% at 61% 43%,rgba(240,228,206,.75) 0%,rgba(240,228,206,0) 70%),
+      radial-gradient(24% 22% at 38% 52%,rgba(243,201,228,.42) 0%,rgba(243,201,228,0) 70%);
+    animation:hsDriftB 22s ease-in-out infinite alternate;}
+
+  /* readable sizes on a phone */
+  html body .hm-pill{font-size:12px !important; line-height:16px !important;}
+  html body .hm-filter-label, html body .hm-chip{font-size:15px !important;}
+  html body .hm-q-body, html body .hm-q-body *{font-size:16px !important; line-height:24px !important;}
+
+  /* sections below the hero settle in as they arrive */
+  .hs-mr{opacity:0; transform:translate3d(0,24px,0); transition:opacity .7s var(--ease), transform .7s var(--ease);}
+  .hs-mr.hs-mr-in{opacity:1; transform:none;}
   /* the statement flows as one paragraph on a phone instead of breaking into uneven pieces */
   #heroSeq .hs-lead .sl, #heroSeq .hs-lead i{display:inline;}
   #heroSeq .hs-lead .sl:not(:last-child)::after{content:" ";}
@@ -4369,6 +4415,9 @@ html{font-synthesis:none;}
   <div id="heroSeq">
 <section id="stage" class="stage" aria-label="Introduction">
   <div class="pin">
+
+    <!-- phones: the hero wash drifts slowly behind the title -->
+    <div class="hs-wash" aria-hidden="true"><i></i><i></i></div>
 
     <!-- one header, one progress line, one bottom bar for the whole sequence -->
     <div id="chrome" class="chrome">
@@ -6984,9 +7033,23 @@ html{font-synthesis:none;}
     measure();update();
   }
 
+  /* phones: the title fills the content width exactly, ink to ink, and its
+     first letter sits on the same left edge as the name in the header */
+  function fitTitle(phone){
+    if(!phone){title.style.marginLeft='';return}
+    var pad=parseFloat(getComputedStyle(title.closest('.landing')).paddingLeft)||24;
+    var sv=[].filter.call(title.querySelectorAll('.rl-a.l1 svg'),function(x){return x.getBoundingClientRect().width>0})[0];
+    if(!sv)return;
+    var r=sv.getBoundingClientRect(),vb=sv.viewBox.baseVal,bb=sv.getBBox(),k=r.width/vb.width;
+    var m=(parseFloat(title.style.marginLeft)||0)+pad-(r.left+(bb.x-vb.x)*k);
+    title.style.marginLeft=m.toFixed(2)+'px';
+  }
+
   function measure(){
     if(!on||!stage.offsetParent)return;
     var phone=innerWidth<768;
+    title.style.transform='none';
+    fitTitle(phone);
     var vw=innerWidth,vh=phone?($('#stage .pin').offsetHeight||innerHeight):innerHeight;
     title.style.transform='none';
     var targetTop=phone?88:clamp(.076*vw,130,200);
@@ -7081,7 +7144,7 @@ html{font-synthesis:none;}
     if(M.phone){var HA=.52,HH=.14,HS=1-HH,ha=HA*HS;p=p<ha?p/HS:(p<ha+HH?HA:(p-HH)/HS);}
     /* phones end on the statement held on the purple; the whole screen then
        scrolls away like any other section to bring in the projects */
-    var raw=p;if(M.phone){p=Math.min(1,raw/.8)*.79;layer.style.bottom=raw>=1?'0px':'';}
+    var raw=p;if(M.phone){p=Math.min(1,raw/.8)*.79;}
 
     /* A: the words roll over to the role first, driven straight off the
        scroll, and only then does the block shrink and travel to the top left */
@@ -7094,18 +7157,21 @@ html{font-synthesis:none;}
     /* B: card slides in from the right */
     var e2=E(seg(p,.08,.24));
     card.style.transform='translate3d('+((1-e2)*(M.vw-M.cl+24))+'px,0,0)';
+    /* parked off screen it would still cast its shadow on the right edge */
+    card.style.visibility=e2>0?'':'hidden';
 
     /* C: the card opens out into the full screen and takes its words with it,
        so the purple is never on screen empty */
     var e3=E(seg(p,.36,.52));
     card.classList.toggle('ghost',e3>0);
     cardCopy.style.transform='translate3d('+(M.ccx*e3)+'px,'+(M.ccy*e3)+'px,0) scale('+(1+.045*e3)+')';
-    cardCopy.style.opacity=1-seg(e3,.84,.94);
+    /* phones: the words stay through the held beat, then hand straight over to the question */
+    cardCopy.style.opacity=M.phone?1-seg(p,.525,.556):1-seg(e3,.84,.94);
     var k=1-e3;
     layer.style.clipPath='inset('+(M.ct*k)+'px '+((M.vw-M.cl-M.cw)*k)+'px '+((M.vh+M.ext-M.ct-M.ch)*k)+'px '+(M.cl*k)+'px round '+(M.cr*k)+'px)';
 
     /* D: "In simple words?" holds, then drifts up and fades as the line rises in from below */
-    var qi=seg(p,.52,.575),qo=E(seg(p,.65,.735));
+    var qi=M.phone?E(seg(p,.54,.585)):seg(p,.52,.575),qo=E(seg(p,.65,.735));
     /* it rises to its place and stays there with the statement, and only
        leaves once the statement sets off for the corner */
     var d=qi*(1-seg(p,.80,.865));
@@ -7187,6 +7253,20 @@ html{font-synthesis:none;}
   (mq.addEventListener?mq.addEventListener('change',setMode):mq.addListener(setMode));
   if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){measure();update()})}
   setMode();
+  addEventListener('load',function(){fitTitle(innerWidth<768)});setTimeout(function(){fitTitle(innerWidth<768)},1300);
+  /* phones: the sections after the hero settle in as they scroll into view */
+  (function(){
+    if(innerWidth>=768||mq.matches||!('IntersectionObserver' in window))return;
+    var groups=['#hmProjects .hm-sec-head > *','#hmProjects .hm-filter-row','#hmProjects .hm-proj-stage',
+      '.hm-testi .hm-sec-head > *','.hm-testi .hm-testi-rail','.hm-faq .hm-sec-head > *','.hm-faq .hm-q'];
+    var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('hs-mr-in');obs.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.01});
+    groups.forEach(function(sel){
+      [].forEach.call(document.querySelectorAll(sel),function(el,i){
+        if(el.getBoundingClientRect().top<innerHeight)return;
+        el.classList.add('hs-mr');el.style.transitionDelay=Math.min(i,5)*70+'ms';obs.observe(el);
+      });
+    });
+  })();
   fitStats();addEventListener('resize',function(){setTimeout(fitStats,160)});
 
   /* ---------- hero entrance: plays on first open (after the preloader) and whenever the visitor lands on Home ----------
