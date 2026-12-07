@@ -4086,6 +4086,19 @@ html{font-synthesis:none;}
   .hs-mrx{opacity:0; transform:translate3d(48px,0,0); transition:opacity .8s var(--ease), transform .9s var(--ease);}
   .hs-mrx.hs-mr-in{opacity:1; transform:none;}
   .hs-px{will-change:transform;}
+
+  /* ---------- stacked cards: each case study pins and the next one slides up over it ---------- */
+  html body #projStage{display:flex !important; flex-direction:column; gap:20px; overflow:visible !important; padding:8px 24px 24px !important;
+    scroll-snap-type:none !important; transform:none !important;}
+  html body #projStage .hm-slide{display:flex !important; position:sticky; top:calc(20px + var(--k,0) * 14px); width:100% !important; max-width:none !important;
+    flex:none !important; margin:0 !important; animation:none !important; transform-origin:50% 0; will-change:transform;}
+  html body #projPag{display:none !important;}
+  html body #ciGrid{display:flex !important; flex-direction:column; gap:20px;}
+  html body #ciGrid .ci-card{position:sticky; top:calc(20px + var(--k,0) * 14px); transform-origin:50% 0; will-change:transform;
+    background:#FFFFFF; box-shadow:0 1px 2px rgba(40,16,80,.05),0 12px 32px rgba(40,16,80,.09);}
+  /* testimonials on phones: the logo, the quote and the person, nothing more */
+  html body .hm-tcard .hm-tsaid{display:none !important;}
+  html body #hmProjects{transform:translate3d(0,var(--pin-comp,0px),0) !important;}
   /* no header on phones: the capsule at the bottom carries the menu */
   html body .global-header{display:none !important;}
   html body .hm-wave{z-index:auto;}
@@ -4112,20 +4125,20 @@ html{font-synthesis:none;}
 
   #page-aboutm.active{display:block; padding:72px 24px 120px; box-sizing:border-box; min-height:100vh;}
   .am-top{display:flex; flex-direction:column; gap:16px;}
-  .am-intro{margin:0; font-family:'Domaine',serif; font-weight:400; font-size:28px; line-height:36px; letter-spacing:-.01em; color:#1E2226; text-wrap:pretty;}
-  .am-bio{margin:0; font-family:'Domaine',serif; font-weight:400; font-size:20px; line-height:28px; color:#6B6670;}
+  .am-intro{margin:0; font-family:'Domaine',serif; font-weight:300; font-size:22px; line-height:30px; letter-spacing:-.01em; color:#1E2226; text-wrap:pretty;}
+  .am-bio{margin:0; font-family:'Mabry Pro',sans-serif; font-weight:400; font-size:18px; line-height:28px; color:#5B6168;}
   .am-rows{display:flex; flex-direction:column; gap:40px; margin-top:64px;}
   .am-row{display:grid; grid-template-columns:36% 1fr; column-gap:16px; align-items:start;}
   .am-row.am-stack{grid-template-columns:1fr; row-gap:8px;}
   /* About shares the services type: one size, Domaine Regular and Medium */
-  html body #page-aboutm .am-k{font-family:'Domaine',serif; font-weight:400; font-size:20px; line-height:28px; color:#6B6670; letter-spacing:0;}
-  html body #page-aboutm .am-list li{font-family:'Domaine',serif; font-weight:500; font-size:20px; line-height:28px; color:#1E2226; letter-spacing:0;}
+  html body #page-aboutm .am-k{font-family:'Domaine',serif; font-weight:400; font-size:18px; line-height:28px; color:#6B6670; letter-spacing:0;}
+  html body #page-aboutm .am-list li{font-family:'Mabry Pro',sans-serif; font-weight:500; font-size:18px; line-height:28px; color:#1E2226; letter-spacing:0;}
   html body #page-aboutm .am-list li + li{margin-top:12px;}
-  html body #page-aboutm .am-list li span{display:block; font-family:'Domaine',serif !important; font-weight:400; font-size:20px; line-height:28px; color:#6B6670; margin-top:0;}
+  html body #page-aboutm .am-list li span{display:block; font-family:'Mabry Pro',sans-serif !important; font-weight:400; font-size:18px; line-height:28px; color:#5B6168; margin-top:0;}
   html body #page-aboutm .am-cols{display:grid; grid-template-columns:1fr 1fr; column-gap:16px; row-gap:4px;}
   html body #page-aboutm .am-cols li + li{margin-top:0;}
   .am-quote{margin:72px 0 0; padding:0;}
-  .am-quote p{margin:0; font-family:'Domaine',serif; font-weight:400; font-size:28px; line-height:36px; color:#5A00CD; text-wrap:balance;}
+  .am-quote p{margin:0; font-family:'Domaine',serif; font-weight:300; font-size:22px; line-height:30px; color:#5A00CD; text-wrap:balance;}
   .am-ctas{display:flex; flex-direction:column; gap:12px; margin-top:40px;}
   .am-ctas .hs-btn{display:flex; justify-content:center; width:100%; box-sizing:border-box;}
   /* FAQ answers ease in as their row opens */
@@ -4134,7 +4147,7 @@ html{font-synthesis:none;}
   html body #heroSeq .stage.on #qs .q{font-size:clamp(22px,6vw,26px) !important; line-height:1.2 !important; margin:0;}
   /* phones skip the numbers, buttons and lists: the landing ends on the purple statement */
   html body #heroSeq #proof{display:none !important;}
-  #heroSeq .stage.on{height:400vh;}
+  #heroSeq .stage.on{height:370vh;}
 
   /* the hero title fills the content width, ink to ink */
   html body #heroSeq #heroTitle{font-size:calc((100vw - 48px) * .1284) !important;}
@@ -7157,7 +7170,7 @@ html{font-synthesis:none;}
   var root=document.documentElement;
   var $=function(s){return document.querySelector(s)};
   var stage=$('#stage'),title=$('#heroTitle'),rolls=[].slice.call(document.querySelectorAll('#heroTitle .rl-in')),stats=$('#heroSeq .stats'),card=$('#card'),cardCopy=$('#cardCopy'),
-      layer=$('#layer'),layerG=$('#layerG'),ctxP=$('#ctxP'),pin=$('#stage .pin'),wash=$('#stage .hs-wash'),svcP=$('#hmServices'),qs=$('#qs'),ln=$('#ln'),lnText=$('#ln .line'),lead=$('#lead'),proof=$('#proof'),chrome=$('#chrome'),
+      layer=$('#layer'),layerG=$('#layerG'),ctxP=$('#ctxP'),pin=$('#stage .pin'),wash=$('#stage .hs-wash'),svcP=$('#hmServices'),projS=$('#hmProjects'),qs=$('#qs'),ln=$('#ln'),lnText=$('#ln .line'),lead=$('#lead'),proof=$('#proof'),chrome=$('#chrome'),
       bar=$('#prog i'),cta=$('#cta'),loader=$('#loader');
   var items=[].slice.call(document.querySelectorAll('[data-rv]'));
   var mq=matchMedia('(prefers-reduced-motion: reduce)');
@@ -7371,7 +7384,7 @@ html{font-synthesis:none;}
     ctxP.style.visibility='hidden';
 
     /* the gradient washes in under the question */
-    var g=E(seg(p,.44,.53)),m=seg(p,.68,.99);
+    var g=E(seg(p,.44,.53)),m=seg(p,.68,1.06);
     layerG.style.opacity=g.toFixed(3);
     layerG.style.visibility=(g>0&&m<1)?'visible':'hidden';
 
@@ -7406,6 +7419,9 @@ html{font-synthesis:none;}
     wash.style.opacity=m>0?(1-seg(m,0,.55)).toFixed(3):'';
     proof.style.visibility='hidden';
     svcP.style.visibility=p>.53?'visible':'hidden';
+    /* while the screen is pinned the projects would keep rising underneath; hold them exactly
+       where they will be, so they are already in place when the colour clears */
+    projS.style.setProperty('--pin-comp',(-Math.max(0,stage.getBoundingClientRect().bottom-innerHeight)).toFixed(1)+'px');
   }
 
   /* ---------- the timeline, driven by scroll ---------- */
@@ -7515,6 +7531,41 @@ html{font-synthesis:none;}
   var rt,rw=innerWidth;addEventListener('resize',function(){if(innerWidth<768&&innerWidth===rw)return;rw=innerWidth;clearTimeout(rt);rt=setTimeout(setMode,120)});
   (mq.addEventListener?mq.addEventListener('change',setMode):mq.addListener(setMode));
   if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){measure();update()})}
+  /* phones: case study cards stack as you scroll. Each pins a little lower than the
+     one before, and as the next slides over it the card behind eases back. */
+  (function(){
+    if(innerWidth>=768)return;
+    var sets=[[].slice.call(document.querySelectorAll('#projStage .hm-slide')),[].slice.call(document.querySelectorAll('#ciGrid .ci-card'))];
+    sets.forEach(function(cs){cs.forEach(function(c,i){c.style.setProperty('--k',i)})});
+    var tk=false;
+    function run(){
+      tk=false;
+      sets.forEach(function(cs){
+        for(var i=0;i<cs.length;i++){
+          var c=cs[i],n=cs[i+1];
+          if(!n||!c.offsetParent){if(c._s){c.style.transform='';c.style.filter='';c._s=0}continue}
+          var r=c.getBoundingClientRect(),nt=n.getBoundingClientRect().top;
+          var t=Math.max(0,Math.min(1,(r.top+r.height-nt)/Math.max(1,r.height-14)));
+          if(Math.abs(t-(c._s||0))<.004)continue;c._s=t;
+          c.style.transform=t>0?'scale('+(1-.06*t).toFixed(4)+')':'';
+          c.style.filter=t>0?'brightness('+(1-.07*t).toFixed(3)+')':'';
+        }
+      });
+    }
+    addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(run)}},{passive:true});
+    run();
+    /* the filter chips simply glide to the matching card */
+    [].forEach.call(document.querySelectorAll('.hm-filters .hm-chip'),function(ch){
+      ch.addEventListener('click',function(e){
+        if(innerWidth>=768)return;
+        e.stopImmediatePropagation();
+        var want=ch.dataset.goproj==='starclubs'?/StarClubs/i:/ADCB|C3Pay/i;
+        var card=sets[0].filter(function(c){return want.test(c.textContent)})[0];
+        if(card){var y=card.offsetTop+card.closest('#projStage').getBoundingClientRect().top+scrollY-20-(+card.style.getPropertyValue('--k')||0)*14;scrollTo({top:y,behavior:'smooth'})}
+        document.querySelectorAll('.hm-filters .hm-chip').forEach(function(x){x.classList.toggle('on',x===ch)});
+      },true);
+    });
+  })();
   setMode();
   addEventListener('load',function(){fitTitle(innerWidth<768)});setTimeout(function(){fitTitle(innerWidth<768)},1300);
   /* phones: the sections after the hero settle in as they scroll into view */
@@ -7619,16 +7670,14 @@ html{font-synthesis:none;}
 <!-- phones: one capsule for the contact links and back to top -->
 <div class="dock" id="dock">
   <nav class="dock-menu" id="dockMenu" aria-label="Menu">
-    <a href="#" data-nav="home" class="dock-home" style="--i:5">Home</a>
-    <a href="#" data-nav="work" style="--i:4">Case Studies</a>
-    <a href="#" data-nav="about" style="--i:3">About</a>
-    <a href="#" data-nav="contact" style="--i:2">Book a call</a>
+    <a href="#" data-nav="about" style="--i:4">About</a>
+    <a href="#" data-nav="work" style="--i:3">Projects</a>
+    <a href="#" data-nav="contact" style="--i:2">Contact</a>
     <div class="dock-links" style="--i:1">
-      <a href="https://www.linkedin.com/in/sreelakshmi-raghunath" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="mailto:shreedotme@gmail.com">Email</a>
-      <a href="/Sreelakshmi_Raghunath_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      <a href="https://www.linkedin.com/in/sreelakshmi-raghunath" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-3.96 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.68-2.91V8.48z"/></svg></a>
+      <a href="mailto:shreedotme@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.6 6.6 8.4 5.6 8.4-5.6"/></svg></a>
+      <a href="/Sreelakshmi_Raghunath_Resume.pdf" target="_blank" rel="noopener" aria-label="Resume"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></a>
     </div>
-    <p class="dock-c">TheFolioEdit_ByShree &#169;2026</p>
   </nav>
   <div class="dock-pill">
     <button class="dock-plus" id="dockPlus" type="button" aria-expanded="false" aria-controls="dockMenu" aria-label="Open contact options"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
@@ -7663,7 +7712,7 @@ html{font-synthesis:none;}
   .dock.up .dock-up{width:48px; opacity:1;}
 
   /* the options rise out of the capsule, one after another */
-  .dock-menu{display:flex; flex-direction:column; align-items:stretch; width:248px; margin-bottom:10px; border-radius:22px; overflow:hidden;
+  .dock-menu{display:flex; flex-direction:column; align-items:stretch; width:216px; margin-bottom:10px; border-radius:22px; overflow:hidden;
     background:#170040; box-shadow:0 18px 40px -16px rgba(23,0,64,.6);
     clip-path:inset(100% 0 0 0 round 22px); opacity:0; pointer-events:none;
     transition:clip-path .55s cubic-bezier(.22,1,.36,1), opacity .25s ease;}
@@ -7674,12 +7723,13 @@ html{font-synthesis:none;}
     transition:opacity .35s ease, transform .5s cubic-bezier(.22,1,.36,1), background .2s;}
   .dock-menu a:active{background:rgba(255,252,242,.08);}
   .dock.open .dock-menu a{opacity:1; transform:none; transition-delay:calc(var(--i,0) * 45ms);}
-  .dock.on-home .dock-home{display:none;}
   /* the three outside links share one quiet row */
   .dock-links{display:flex; justify-content:center; gap:4px; padding:4px 8px 0; opacity:0; transform:translate3d(0,14px,0);
     transition:opacity .35s ease, transform .5s cubic-bezier(.22,1,.36,1);}
   .dock.open .dock-links{opacity:1; transform:none; transition-delay:calc(var(--i,0) * 45ms);}
-  .dock .dock-links a{border:0; padding:0 10px; line-height:44px; font-size:12px; letter-spacing:.06em; color:rgba(255,252,242,.78); opacity:1; transform:none;}
+  .dock .dock-links a{display:grid; place-items:center; width:48px; height:48px; padding:0; border:0; line-height:1; color:rgba(255,252,242,.86); opacity:1; transform:none;}
+  .dock .dock-links svg{width:20px; height:20px;}
+  .dock-links{padding:6px 8px 8px !important;}
   .dock-c{padding-top:4px !important;}
   .dock-c{margin:0; padding:12px 16px 14px; text-align:center; color:rgba(255,252,242,.6); font-family:'Mabry Pro',sans-serif; font-size:12px; letter-spacing:.02em;}
 }
