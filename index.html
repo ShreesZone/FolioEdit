@@ -4119,7 +4119,7 @@ html{font-synthesis:none;}
   html body #heroSeq .stage.on #qs .q{font-size:clamp(22px,6vw,26px) !important; line-height:1.2 !important; margin:0;}
   /* phones skip the numbers, buttons and lists: the landing ends on the purple statement */
   html body #heroSeq #proof{display:none !important;}
-  #heroSeq .stage.on{height:460vh;}
+  #heroSeq .stage.on{height:430vh;}
 
   /* the hero title fills the content width, ink to ink */
   html body #heroSeq #heroTitle{font-size:calc((100vw - 48px) * .1284) !important;}
@@ -7305,7 +7305,8 @@ html{font-synthesis:none;}
       var S=S0||M.S,R=R0||M.Rmax,delays=lin?[0,.1,.2]:[0,.12,.25];
       for(var i=0;i<3;i++){
         var t=seg(m,delays[i],1);t=lin?t:E(t);
-        el.style.setProperty('--r'+(i+1),lerp(-S,R,t)+'px');
+        /* the opaque stop never sits at or below zero: Safari draws nothing for that */
+        el.style.setProperty('--r'+(i+1),lerp(-S+2,R,t).toFixed(2)+'px');
       }
       el.style.setProperty('--S',S+'px');
     }else{el.classList.remove('melt')}
@@ -7348,19 +7349,16 @@ html{font-synthesis:none;}
     if(!M.cpW)M.cpW=wrapWords(ctxP.querySelector('.cp'));
     if(!M.qW)M.qW=wrapWords(qs.querySelector('.q'));
 
-    /* the centred copy */
-    var ci=seg(p,.40,.505),co=seg(p,.522,.565);
-    ctxP.style.height=VH+'px';
-    ctxP.style.visibility=(ci>0&&co<1)?'visible':'hidden';
-    ink(M.cpW,ci,co);
+    /* the card's words simply fade as it opens; the question takes over the purple */
+    ctxP.style.visibility='hidden';
 
     /* the gradient washes in under the question */
-    var g=E(seg(p,.53,.61)),m=seg(p,.835,1);
+    var g=E(seg(p,.44,.53)),m=seg(p,.72,1);
     layerG.style.opacity=g.toFixed(3);
     layerG.style.visibility=(g>0&&m<1)?'visible':'hidden';
 
     /* the question inks in alone in the middle, then rises to make room */
-    var qi=seg(p,.548,.6),qo=E(seg(p,.63,.69)),out=seg(p,.815,.865);
+    var qi=seg(p,.45,.51),qo=E(seg(p,.53,.58)),out=seg(p,.70,.75);
     var gT=M.qh+M.gap+M.lh*M.S0,gTop=Math.max(96,(VH-gT)/2);
     var qAlone=(VH-M.qh)/2-M.qTop,qGroup=gTop-M.qTop;
     var qv=qi>0&&out<1;
@@ -7369,7 +7367,7 @@ html{font-synthesis:none;}
     ink(M.qW,qi,out);
 
     /* the statement inks in beneath it, centred */
-    var li=seg(p,.655,.755);
+    var li=seg(p,.55,.65);
     var cx=(M.vw-M.tw*M.S0)/2-M.lx,cy=gTop+M.qh+M.gap-M.ly;
     lnText.style.transform='translate3d('+cx+'px,'+cy+'px,0) scale('+M.S0+')';
     if(M.sl)M.sl.forEach(function(s,i){s.style.transform='translateX('+M.slc[i]+'px)'});
@@ -7398,7 +7396,7 @@ html{font-synthesis:none;}
     /* phones: the card's words hold on the full purple for a beat before moving on */
     if(M.phone){
       /* two held beats: the card's words, and a longer one on the statement so it can be read */
-      var holds=[[.52,.08],[.80,.18]],HS=1,acc=0,pp=0,q=null;
+      var holds=[[.66,.2]],HS=1,acc=0,pp=0,q=null;
       holds.forEach(function(h){HS-=h[1]});
       for(var hi=0;hi<holds.length&&q===null;hi++){
         var hs=acc+(holds[hi][0]-pp)*HS;
@@ -7479,7 +7477,7 @@ html{font-synthesis:none;}
     var lt=p>.45&&p<.9,clr=p<1,mv=p>.003&&p<.995;
     if(M.phone){
       /* the header stays light until the purple has passed under it */
-      lt=p>.45&&p<.93;clr=p<1;mv=raw>.003&&raw<.995;
+      lt=p>.45&&p<.86;clr=p<1;mv=raw>.003&&raw<.995;
     }
     chrome.classList.toggle('light',lt);
     document.body.classList.toggle('hero-light',lt);
