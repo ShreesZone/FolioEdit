@@ -4023,7 +4023,7 @@ html{font-synthesis:none;}
 @media (max-width:767px) and (prefers-reduced-motion:reduce){ .fab-back{transition:opacity .2s linear;} .fab-back.pop{animation:none;} }
 </style>
 <style>
-.hs-wash{display:none;}
+.hs-wash,.layer-g,.hs-ctxp{display:none;}
 @keyframes hsWashIn{from{opacity:0}to{opacity:1}}
 @keyframes hsDriftA{0%{transform:translate3d(-4%,-3%,0) rotate(-4deg) scale(1)}50%{transform:translate3d(3%,2%,0) rotate(2deg) scale(1.08)}100%{transform:translate3d(6%,-2%,0) rotate(6deg) scale(1.02)}}
 @keyframes hsDriftB{0%{transform:translate3d(5%,4%,0) scale(1.06)}50%{transform:translate3d(-3%,-1%,0) scale(.98)}100%{transform:translate3d(-6%,3%,0) scale(1.1)}}
@@ -4047,17 +4047,50 @@ html{font-synthesis:none;}
   /* the purple runs past the pin so it still fills the screen once Safari's toolbar tucks away */
   /* it also carries a soft feather below, out of sight while pinned, so the purple
      bleeds into the cream like watercolour as the screen scrolls away */
-  .stage.on .layer{bottom:calc(100svh - 100lvh - 120px);
-    -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 120px),transparent);
-    mask-image:linear-gradient(to bottom,#000 calc(100% - 120px),transparent);}
-  html body #hmProjects.hm-sec{padding-top:calc(155px + (100lvh - 100svh)) !important;}
+  .stage.on .layer,.stage.on .layer-g{bottom:calc(100svh - 100lvh);}
+  html body #hmProjects{position:relative; z-index:1;}
+
+  /* dusk: deep indigo into the brand purple, warming to orchid and a peach glow */
+  .stage.on .layer-g{display:block; position:absolute; top:0; left:0; right:0; z-index:2; opacity:0; visibility:hidden; pointer-events:none;
+    background:
+      radial-gradient(70% 40% at 80% 12%,rgba(176,120,255,.45) 0%,rgba(176,120,255,0) 70%),
+      radial-gradient(90% 45% at 50% 108%,rgba(255,170,140,.85) 0%,rgba(255,170,140,0) 70%),
+      linear-gradient(180deg,#2A0870 0%,#4B05B8 34%,#7A1FD0 64%,#B54CC4 88%,#E6849A 100%);}
+  .stage.on .layer-g::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.2;mix-blend-mode:overlay;background-image:var(--grain)}
+  .stage.on .layer-g.melt{
+    -webkit-mask-image:radial-gradient(circle at 72% 26%,transparent var(--r1),#000 calc(var(--r1) + var(--S))),radial-gradient(circle at 22% 64%,transparent var(--r2),#000 calc(var(--r2) + var(--S))),radial-gradient(circle at 58% 92%,transparent var(--r3),#000 calc(var(--r3) + var(--S)));
+    mask-image:radial-gradient(circle at 72% 26%,transparent var(--r1),#000 calc(var(--r1) + var(--S))),radial-gradient(circle at 22% 64%,transparent var(--r2),#000 calc(var(--r2) + var(--S))),radial-gradient(circle at 58% 92%,transparent var(--r3),#000 calc(var(--r3) + var(--S)));
+    -webkit-mask-composite:source-in;mask-composite:intersect}
+
+  /* the card's words, centred to the screen and set like the statement */
+  .stage.on .hs-ctxp{display:flex; position:absolute; top:0; left:0; right:0; z-index:4; visibility:hidden; pointer-events:none;
+    align-items:center; justify-content:center; text-align:center; padding:0 24px; box-sizing:border-box;}
+  .hs-ctxp .cp{display:flex; flex-direction:column; gap:16px; width:100%;}
+  html body .hs-ctxp .cp-h{margin:0; color:var(--gold); font-weight:300; font-size:clamp(22px,6vw,26px) !important; line-height:1.2 !important;}
+  html body .hs-ctxp .cp-b{margin:0; color:#fff; font-weight:300; font-size:var(--stmt,28px) !important; line-height:1.3 !important; text-wrap:balance;}
+  .stage.on .wd{display:inline-block; will-change:opacity,filter,transform;}
+
+  /* project cards: white, with only a soft shadow to show where they end */
+  html body #hmProjects .hm-slide{background:#FFFFFF !important; border-color:transparent !important;
+    box-shadow:0 1px 2px rgba(40,16,80,.05),0 12px 32px rgba(40,16,80,.09) !important;}
+
+  /* testimonials: the wave comes in as layered swells, each at its own pace */
+  html body .hm-wave{position:relative; z-index:2; background-position:center var(--w0,0px) !important;}
+  .hm-wave::before,.hm-wave::after{content:""; position:absolute; left:-10%; right:-10%; top:0; height:100%;
+    background-image:inherit; background-repeat:no-repeat; background-position:top center; pointer-events:none; z-index:0; will-change:transform;}
+  .hm-wave::before{opacity:.5; background-size:100% auto; transform:translate3d(-3%,var(--w1,0px),0) scaleX(-1);}
+  .hm-wave::after{opacity:.32; background-size:112% auto; transform:translate3d(4%,var(--w2,0px),0);}
+  .hm-wave > *{position:relative; z-index:1;}
+  .hs-mrx{opacity:0; transform:translate3d(48px,0,0); transition:opacity .8s var(--ease), transform .9s var(--ease);}
+  .hs-mrx.hs-mr-in{opacity:1; transform:none;}
+  .hs-px{will-change:transform;}
   /* FAQ answers ease in as their row opens */
   .hm-q-body{opacity:0; transform:translate3d(0,-6px,0); transition:opacity .45s ease .12s, transform .6s var(--ease);}
   .hm-q.open .hm-q-body{opacity:1; transform:none;}
   html body #heroSeq .stage.on #qs .q{font-size:clamp(22px,6vw,26px) !important; line-height:1.2 !important; margin:0;}
   /* phones skip the numbers, buttons and lists: the landing ends on the purple statement */
   html body #heroSeq #proof{display:none !important;}
-  #heroSeq .stage.on{height:280vh;}
+  #heroSeq .stage.on{height:360vh;}
 
   /* the hero title fills the content width, ink to ink */
   html body #heroSeq #heroTitle{font-size:calc((100vw - 48px) * .1284) !important;}
@@ -4435,6 +4468,8 @@ html{font-synthesis:none;}
 
     <!-- purple layer that the card grows into -->
     <div id="layer" class="layer" aria-hidden="true"></div>
+    <!-- phones: the dusk gradient that washes in under the question -->
+    <div id="layerG" class="layer-g" aria-hidden="true"></div>
 
     <!-- 2. context -->
     <section id="context" class="scene screen beige context" aria-label="Context">
@@ -4447,6 +4482,15 @@ html{font-synthesis:none;}
             <p>Over the past 5 years, I've been untangling complex UX flows and shaping product strategy across B2B, B2C and SaaS.</p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- phones: the card's words, centred on the purple (the card itself carries them for screen readers) -->
+    <section id="ctxP" class="scene hs-ctxp" aria-hidden="true">
+      <div class="cp">
+        <p class="cp-h">Hey there!</p>
+        <p class="cp-b">I'm here to give you a little more context:</p>
+        <p class="cp-b">Over the past 5 years, I've been untangling complex UX flows and shaping product strategy across B2B, B2C and SaaS.</p>
       </div>
     </section>
 
@@ -6981,7 +7025,7 @@ html{font-synthesis:none;}
   var root=document.documentElement;
   var $=function(s){return document.querySelector(s)};
   var stage=$('#stage'),title=$('#heroTitle'),rolls=[].slice.call(document.querySelectorAll('#heroTitle .rl-in')),stats=$('#heroSeq .stats'),card=$('#card'),cardCopy=$('#cardCopy'),
-      layer=$('#layer'),qs=$('#qs'),ln=$('#ln'),lnText=$('#ln .line'),lead=$('#lead'),proof=$('#proof'),chrome=$('#chrome'),
+      layer=$('#layer'),layerG=$('#layerG'),ctxP=$('#ctxP'),qs=$('#qs'),ln=$('#ln'),lnText=$('#ln .line'),lead=$('#lead'),proof=$('#proof'),chrome=$('#chrome'),
       bar=$('#prog i'),cta=$('#cta'),loader=$('#loader');
   var items=[].slice.call(document.querySelectorAll('[data-rv]'));
   var mq=matchMedia('(prefers-reduced-motion: reduce)');
@@ -7082,7 +7126,9 @@ html{font-synthesis:none;}
         cur.push(s.textContent);
       });
       if(cur.length)rows.push(cur);
-      lnText.innerHTML=rows.map(function(r){return '<span class="sl"><i>'+r.join(' ')+'</i></span>'}).join('');
+      lnText.innerHTML=rows.map(function(r){return '<span class="sl"><i>'+r.map(function(w){return '<span class="wd">'+w+'</span>'}).join(' ')+'</i></span>'}).join('');
+      M.lW=[].slice.call(lnText.querySelectorAll('.wd'));
+      ctxP.style.setProperty('--stmt',(lfs*M.pS0).toFixed(2)+'px');
     }else if(M.lnSrc){lnText.innerHTML=M.lnSrc;M.lnSrc=null}
     M.S0=M.vw>=1280?1.46:1.3;
     M.sl=[].slice.call(lnText.querySelectorAll('.sl'));
@@ -7100,7 +7146,8 @@ html{font-synthesis:none;}
       M.ext=Math.max(0,layer.offsetHeight-vh);
     }
     /* the proof screen is taller than a phone, so the page leaves room for the rest of it once the pin lets go */
-    stage.style.marginBottom=phone?Math.max(0,proof.offsetHeight-vh)+'px':'';
+    /* phones: the projects start rising in just as the colour finishes dissolving */
+    stage.style.marginBottom=phone?(-.3*vh)+'px':'';
     M.start=stage.getBoundingClientRect().top+scrollY;
     M.len=Math.max(1,stage.offsetHeight-vh);
     M.S=.22*Math.max(vw,vh);
@@ -7136,15 +7183,102 @@ html{font-synthesis:none;}
     }
   }
 
+  /* the watercolour melt: soft edged holes grow and reveal what is underneath */
+  function meltOn(el,m){
+    if(m>0){
+      el.classList.add('melt');
+      var S=M.S,delays=[0,.12,.25];
+      for(var i=0;i<3;i++){
+        var t=E(seg(m,delays[i],1));
+        el.style.setProperty('--r'+(i+1),lerp(-S,M.Rmax,t)+'px');
+      }
+      el.style.setProperty('--S',S+'px');
+    }else{el.classList.remove('melt')}
+  }
+
+  /* Riddle's diary: each word bleeds in out of a soft blot of ink, left to right,
+     and later soaks back into the page the same way */
+  function ink(ws,a,b){
+    if(!ws)return;
+    var n=ws.length,sp=.9;
+    for(var i=0;i<n;i++){
+      var o=i/n*sp/(1+sp);
+      var vi=E(clamp((a-o)*(1+sp),0,1)),vo=E(clamp((b-o)*(1+sp),0,1));
+      var v=vi*(1-vo),key=Math.round(v*200)+'|'+Math.round(vo*200);
+      if(ws[i]._k===key)continue;ws[i]._k=key;
+      ws[i].style.opacity=v.toFixed(3);
+      ws[i].style.filter=v>.995?'none':'blur('+((1-vi)*7+vo*9).toFixed(2)+'px)';
+      ws[i].style.transform=v>.995?'none':'translate3d(0,'+((1-vi)*5).toFixed(2)+'px,0) scale('+(1+vo*.08).toFixed(3)+')';
+    }
+  }
+  function wrapWords(el){
+    var tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[],t;
+    while(t=tw.nextNode())if(t.textContent.trim())ns.push(t);
+    ns.forEach(function(t){
+      var f=document.createDocumentFragment();
+      t.textContent.split(/(\s+)/).forEach(function(x){
+        if(!x)return;
+        if(/^\s+$/.test(x)){f.appendChild(document.createTextNode(x));return}
+        var w=document.createElement('span');w.className='wd';w.textContent=x;f.appendChild(w);
+      });
+      t.parentNode.replaceChild(f,t);
+    });
+    return [].slice.call(el.querySelectorAll('.wd'));
+  }
+
+  /* phones: centred words on the purple, a dusk gradient for the question,
+     the diary ink in and out, then the colour dissolves back to the page */
+  function phoneScenes(p,e3){
+    var VH=innerHeight||M.vh;
+    if(!M.cpW)M.cpW=wrapWords(ctxP.querySelector('.cp'));
+    if(!M.qW)M.qW=wrapWords(qs.querySelector('.q'));
+
+    /* the centred copy */
+    var ci=seg(p,.40,.505),co=seg(p,.522,.565);
+    ctxP.style.height=VH+'px';
+    ctxP.style.visibility=(ci>0&&co<1)?'visible':'hidden';
+    ink(M.cpW,ci,co);
+
+    /* the gradient washes in under the question */
+    var g=E(seg(p,.53,.61)),m=seg(p,.875,.955);
+    layerG.style.opacity=g.toFixed(3);
+    layerG.style.visibility=(g>0&&m<1)?'visible':'hidden';
+
+    /* the question inks in alone in the middle, then rises to make room */
+    var qi=seg(p,.548,.6),qo=E(seg(p,.63,.69)),out=seg(p,.84,.89);
+    var gT=M.qh+M.gap+M.lh*M.S0,gTop=Math.max(96,(VH-gT)/2);
+    var qAlone=(VH-M.qh)/2-M.qTop,qGroup=gTop-M.qTop;
+    var qv=qi>0&&out<1;
+    qs.style.opacity=qv?1:0;qs.style.visibility=qv?'visible':'hidden';
+    qs.style.transform='translate3d(0,'+lerp(qAlone,qGroup,qo).toFixed(2)+'px,0)';
+    ink(M.qW,qi,out);
+
+    /* the statement inks in beneath it, centred */
+    var li=seg(p,.655,.755);
+    var cx=(M.vw-M.tw*M.S0)/2-M.lx,cy=gTop+M.qh+M.gap-M.ly;
+    lnText.style.transform='translate3d('+cx+'px,'+cy+'px,0) scale('+M.S0+')';
+    if(M.sl)M.sl.forEach(function(s,i){s.style.transform='translateX('+M.slc[i]+'px)'});
+    lnText.style.color='#fff';lnText.style.opacity=1;
+    var lv=li>0&&out<1;
+    ln.style.opacity=lv?1:0;ln.style.visibility=lv?'visible':'hidden';
+    ink(M.lW,li,out);
+    lead.style.opacity=0;
+
+    /* the colour soaks away and the airy wash is back */
+    layer.style.visibility=(e3>0&&m<1)?'visible':'hidden';
+    meltOn(layer,m);meltOn(layerG,m);
+    proof.style.visibility='hidden';
+  }
+
   /* ---------- the timeline, driven by scroll ---------- */
   function update(){
     if(!on||!stage.offsetParent){window.heroDark=false;document.body.classList.remove('hero-light','hero-clear','hero-moving','hero-barless');return}
     var p=clamp((scrollY-M.start)/M.len,0,1);
     /* phones: the card's words hold on the full purple for a beat before moving on */
-    if(M.phone){var HA=.52,HH=.14,HS=1-HH,ha=HA*HS;p=p<ha?p/HS:(p<ha+HH?HA:(p-HH)/HS);}
+    if(M.phone){var HA=.52,HH=.08,HS=1-HH,ha=HA*HS;p=p<ha?p/HS:(p<ha+HH?HA:(p-HH)/HS);}
     /* phones end on the statement held on the purple; the whole screen then
        scrolls away like any other section to bring in the projects */
-    var raw=p;if(M.phone){p=Math.min(1,raw/.8)*.79;}
+    var raw=p;
 
     /* A: the words roll over to the role first, driven straight off the
        scroll, and only then does the block shrink and travel to the top left */
@@ -7165,26 +7299,18 @@ html{font-synthesis:none;}
     var e3=E(seg(p,.36,.52));
     card.classList.toggle('ghost',e3>0);
     cardCopy.style.transform='translate3d('+(M.ccx*e3)+'px,'+(M.ccy*e3)+'px,0) scale('+(1+.045*e3)+')';
-    /* phones: the words stay through the held beat, then hand straight over to the question */
-    cardCopy.style.opacity=M.phone?1-seg(p,.525,.556):1-seg(e3,.84,.94);
+    cardCopy.style.opacity=M.phone?1-seg(e3,0,.3):1-seg(e3,.84,.94);
     var k=1-e3;
     layer.style.clipPath='inset('+(M.ct*k)+'px '+((M.vw-M.cl-M.cw)*k)+'px '+((M.vh+M.ext-M.ct-M.ch)*k)+'px '+(M.cl*k)+'px round '+(M.cr*k)+'px)';
 
+    if(M.phone){phoneScenes(p,e3)}else{
+
     /* D: "In simple words?" holds, then drifts up and fades as the line rises in from below */
-    var qi=M.phone?E(seg(p,.54,.585)):seg(p,.52,.575),qo=E(seg(p,.65,.735));
+    var qi=seg(p,.52,.575),qo=E(seg(p,.65,.735));
     /* it rises to its place and stays there with the statement, and only
        leaves once the statement sets off for the corner */
     var d=qi*(1-seg(p,.80,.865));
     qs.style.opacity=d;qs.style.visibility=d>0?'visible':'hidden';
-    /* phones: the question and the statement sit as one centred group, 16px apart,
-       measured against what is actually visible right now */
-    var gTop=0;
-    if(M.phone){
-      var VH=innerHeight||M.vh,gT=M.qh+M.gap+M.lh*M.S0;
-      gTop=Math.max(96,(VH-gT)/2);
-      var qAlone=(VH-M.qh)/2-M.qTop,qGroup=gTop-M.qTop;
-      qs.style.transform='translate3d(0,'+((1-qi)*14+lerp(qAlone,qGroup,qo))+'px,0)';
-    }else
     qs.style.transform='translate3d(0,'+((1-qi)*14-qo*M.vh*.30)+'px,0)';
 
     /* E: the line scrolls in, becomes prominent, then travels to its place top left as the purple melts */
@@ -7192,34 +7318,23 @@ html{font-synthesis:none;}
     /* bigger while it owns the purple screen, settling to the size it keeps
        once it lands beside the numbers */
     var sc=1+(M.S0-1)*(1-tr);
-    var cx=(M.vw-M.tw*sc)/2-M.lx,cy=M.phone?gTop+M.qh+M.gap-M.ly:(M.vh-M.lh*sc)/2-M.ly;
+    var cx=(M.vw-M.tw*sc)/2-M.lx,cy=(M.vh-M.lh*sc)/2-M.ly;
     var lx=cx*(1-tr),ly=cy*(1-tr)+(1-li)*M.vh*.2;
     lnText.style.transform='translate3d('+lx+'px,'+ly+'px,0) scale('+sc+')';
     /* centred while it holds, resolving to left aligned as it travels */
     if(M.sl)M.sl.forEach(function(s,i){s.style.transform='translateX('+(M.slc[i]*(1-tr))+'px)'});
     var lc=seg(tr,.2,.7);
     lnText.style.color='rgb('+Math.round(lerp(255,30,lc))+','+Math.round(lerp(255,34,lc))+','+Math.round(lerp(255,38,lc))+')';
-    /* phones wrap the larger statement differently, so it hands over to the
-       paragraph with a soft crossfade as it lands */
-    var xf=M.phone?seg(tr,.55,1):0;
-    var lo=li*(1-xf)*(p<.93?1:0);
+    var lo=li*(p<.93?1:0);
     ln.style.opacity=lo;ln.style.visibility=lo>0?'visible':'hidden';
     lnText.style.opacity=1;
-    lead.style.opacity=p>=.93?1:xf;
+    lead.style.opacity=p>=.93?1:0;
 
     /* F: watercolour melt, soft edged holes grow and reveal the beige */
     var m=seg(p,.80,.93);
     var showLayer=e3>0&&m<1;
     layer.style.visibility=showLayer?'visible':'hidden';
-    if(m>0){
-      layer.classList.add('melt');
-      var S=M.S,delays=[0,.12,.25];
-      for(var i=0;i<3;i++){
-        var t=E(seg(m,delays[i],1));
-        layer.style.setProperty('--r'+(i+1),lerp(-S,M.Rmax,t)+'px');
-      }
-      layer.style.setProperty('--S',S+'px');
-    }else{layer.classList.remove('melt')}
+    meltOn(layer,m);
 
     /* G: proof content settles in, one block after another */
     proof.style.visibility=p>.78?'visible':'hidden';
@@ -7227,13 +7342,13 @@ html{font-synthesis:none;}
       var v=E(seg(p,.88+.012*i,.96+.012*i));
       el.style.opacity=v;el.style.transform='translate3d(0,'+((1-v)*28)+'px,0)';
     });
+    }
 
     /* chrome turns light while purple covers the screen */
     var lt=p>.45&&p<.9,clr=p<1,mv=p>.003&&p<.995;
     if(M.phone){
       /* the header stays light until the purple has passed under it */
-      var up=stage.getBoundingClientRect().bottom>72;
-      lt=p>.45&&up;clr=up;mv=raw>.003&&raw<.995;
+      lt=p>.45&&p<.93;clr=p<1;mv=raw>.003&&raw<.995;
     }
     chrome.classList.toggle('light',lt);
     document.body.classList.toggle('hero-light',lt);
@@ -7258,7 +7373,7 @@ html{font-synthesis:none;}
   (function(){
     if(innerWidth>=768||mq.matches||!('IntersectionObserver' in window))return;
     var groups=['#hmProjects .hm-sec-head > *','#hmProjects .hm-filter-row','#hmProjects .hm-proj-stage',
-      '.hm-testi .hm-sec-head > *','.hm-testi .hm-testi-rail','.hm-faq .hm-sec-head > *','.hm-faq .hm-q'];
+      '.hm-testi .hm-sec-head > *','.hm-faq .hm-sec-head > *','.hm-faq .hm-q'];
     var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('hs-mr-in');obs.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.01});
     groups.forEach(function(sel){
       [].forEach.call(document.querySelectorAll(sel),function(el,i){
@@ -7266,6 +7381,32 @@ html{font-synthesis:none;}
         el.classList.add('hs-mr');el.style.transitionDelay=Math.min(i,5)*70+'ms';obs.observe(el);
       });
     });
+    /* testimonial cards drift in from the right, one after another */
+    [].forEach.call(document.querySelectorAll('#testiRail .hm-tcard'),function(el,i){
+      if(el.getBoundingClientRect().top<innerHeight)return;
+      el.classList.add('hs-mrx');el.style.transitionDelay=(120+i*110)+'ms';obs.observe(el);
+    });
+
+    /* parallax down the page: headings drift a touch slower than the page,
+       and the wave's swells move at three different speeds */
+    var heads=[].slice.call(document.querySelectorAll('#hmProjects .hm-sec-head,.hm-testi .hm-sec-head,.hm-faq .hm-sec-head'));
+    heads.forEach(function(h){h.classList.add('hs-px')});
+    var wave=document.querySelector('.hm-wave'),tk=false;
+    function px(){
+      tk=false;var vh=innerHeight;
+      heads.forEach(function(h){
+        var r=h.getBoundingClientRect();if(r.bottom<-200||r.top>vh+200)return;
+        var c=(r.top+r.height/2-vh/2);h.style.transform='translate3d(0,'+(c*.07).toFixed(1)+'px,0)';
+      });
+      if(wave){
+        var t=wave.getBoundingClientRect().top,sc=Math.max(0,Math.min(1.6*vh,vh-t)),o=sc-.55*vh;
+        wave.style.setProperty('--w0',(o*.06).toFixed(1)+'px');
+        wave.style.setProperty('--w1',(o*.2-14).toFixed(1)+'px');
+        wave.style.setProperty('--w2',(o*.34-30).toFixed(1)+'px');
+      }
+    }
+    addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(px)}},{passive:true});
+    px();
   })();
   fitStats();addEventListener('resize',function(){setTimeout(fitStats,160)});
 
