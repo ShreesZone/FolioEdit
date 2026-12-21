@@ -4098,7 +4098,6 @@ html{font-synthesis:none;}
     background:#FFFFFF; box-shadow:0 1px 2px rgba(40,16,80,.05),0 12px 32px rgba(40,16,80,.09);}
   /* testimonials on phones: the logo, the quote and the person, nothing more */
   html body .hm-tcard .hm-tsaid{display:none !important;}
-  html body #hmProjects{transform:translate3d(0,var(--pin-comp,0px),0) !important;}
   /* no header on phones: the capsule at the bottom carries the menu */
   html body .global-header{display:none !important;}
   html body .hm-wave{z-index:auto;}
@@ -7461,11 +7460,6 @@ html{font-synthesis:none;}
     wash.style.opacity=m>0?(1-seg(m,0,.55)).toFixed(3):'';
     proof.style.visibility='hidden';
     svcP.style.visibility=p>.53?'visible':'hidden';
-    /* the projects wait out of sight until the purple has filled the screen, so nothing shows or shakes under the card */
-    projS.style.visibility=p>.55?'visible':'hidden';
-    /* while the screen is pinned the projects would keep rising underneath; hold them exactly
-       where they will be, so they are already in place when the colour clears */
-    projS.style.setProperty('--pin-comp',Math.round(-Math.max(0,stage.getBoundingClientRect().bottom-innerHeight))+'px');
   }
 
   /* ---------- the timeline, driven by scroll ---------- */
@@ -7511,7 +7505,7 @@ html{font-synthesis:none;}
     var k=1-e3;
     layer.style.clipPath='inset('+(M.ct*k)+'px '+((M.vw-M.cl-M.cw)*k)+'px '+((M.vh+M.ext-M.ct-M.ch)*k)+'px '+(M.cl*k)+'px round '+(M.cr*k)+'px)';
 
-    if(M.phone){phoneScenes(p,e3)}else{projS.style.visibility='';
+    if(M.phone){phoneScenes(p,e3)}else{
 
     /* D: "In simple words?" holds, then drifts up and fades as the line rises in from below */
     var qi=seg(p,.52,.575),qo=E(seg(p,.65,.735));
