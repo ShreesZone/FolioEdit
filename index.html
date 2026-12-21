@@ -4420,15 +4420,20 @@ html{font-synthesis:none;}
   html body .hm-tcard .hm-tbody{gap:12px !important;}
 
   /* FAQ: closed under the title, one button opens every answer, already expanded in cards */
-  .faq-toggle{display:flex; align-items:center; justify-content:space-between; width:100%; height:48px; margin:20px 0 0; padding:0 20px; box-sizing:border-box;
+  /* the bar holds the one button; once the list is open it freezes at the top while the questions scroll under it */
+  .faq-bar{margin:20px -24px 0; padding:0 24px; box-sizing:border-box; position:relative; z-index:6; transition:margin-bottom .6s var(--ease), background .3s ease, box-shadow .3s ease, padding .3s ease;}
+  #hmFaq.faq-open .faq-bar{position:sticky; top:0; margin-bottom:12px;}
+  .faq-bar.stuck{background:#FFFCF2; padding-top:calc(10px + env(safe-area-inset-top,0px)); padding-bottom:10px; box-shadow:0 10px 24px -14px rgba(40,16,80,.28);}
+  .faq-toggle{display:flex; align-items:center; justify-content:space-between; width:100%; height:48px; margin:0; padding:0 18px; box-sizing:border-box;
     border-radius:10px; border:1px solid rgba(90,0,205,.28); background:rgba(255,252,242,.7); color:#5A00CD;
-    font:400 16px/24px 'Mabry Pro',sans-serif; cursor:pointer; -webkit-tap-highlight-color:transparent;
-    transition:margin-bottom .6s var(--ease), background .3s ease;}
+    font:400 15px/24px 'Mabry Pro',sans-serif; text-align:left; cursor:pointer; -webkit-tap-highlight-color:transparent;
+    transition:background .3s ease, border-color .3s ease;}
+  .faq-bar.stuck .faq-toggle{background:#FFFFFF; border-color:rgba(90,0,205,.4);}
   .faq-toggle:active{background:rgba(90,0,205,.08);}
   .faq-toggle:focus-visible{outline:2px solid #5A00CD; outline-offset:3px;}
-  .faq-toggle svg{width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; transition:transform .45s var(--ease);}
+  .faq-toggle-label{white-space:nowrap; overflow:hidden; text-overflow:ellipsis; transition:opacity .2s ease;}
+  .faq-toggle svg{flex:none; width:22px; height:22px; margin-left:10px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; transition:transform .45s var(--ease);}
   .faq-toggle[aria-expanded="true"] svg{transform:rotate(180deg);}
-  #hmFaq.faq-open .faq-toggle{margin-bottom:12px;}
 
   html body #faqGrid{display:flex !important; flex-direction:column; gap:12px; overflow:hidden;
     transition:height .6s var(--ease), opacity .4s ease, visibility 0s linear 0s;}
@@ -4442,7 +4447,7 @@ html{font-synthesis:none;}
   html body #faqGrid .hm-q-body{opacity:1 !important; transform:none !important; padding:0 !important;}
 }
 @media (max-width:767px) and (prefers-reduced-motion:reduce){
-  .faq-toggle, .faq-toggle svg, html body #faqGrid{transition:none !important;}
+  .faq-bar, .faq-toggle, .faq-toggle svg, html body #faqGrid{transition:none !important;}
 }
 </style>
 </head>
@@ -7784,6 +7789,7 @@ html{font-synthesis:none;}
   /* on the home page it waits until the opening screens are done; elsewhere after a little reading */
   function allowed(){
     if(innerWidth>=768)return false;
+    if(document.body.classList.contains('faq-hold'))return false;
     if(onHome()&&stage){return stage.getBoundingClientRect().bottom<innerHeight*.9}
     /* with no header on phones, other pages keep the menu within reach from the top */
     return true;
@@ -7797,6 +7803,8 @@ html{font-synthesis:none;}
     var upOn=ok&&y>innerHeight*1.2;dock.classList.toggle('up',upOn);up.tabIndex=upOn?0:-1;
     if(!ok){show(false);return}
     if(dock.classList.contains('open'))return;
+    /* the FAQ asks for quiet while its questions are being read */
+    if(document.body.classList.contains('faq-rel')){if(Math.abs(dy)>3)show(true);return}
     /* it steps aside while you read downwards and comes back as soon as you pause or turn back */
     if(dy>4)show(false);else if(dy<-4)show(true);
     clearTimeout(idle);idle=setTimeout(function(){if(allowed())show(true)},650);
@@ -8244,25 +8252,56 @@ html{font-synthesis:none;}
 }
 </style>
 <script>
-/* phones: one button opens or closes the whole FAQ list, every answer already open inside */
+/* phones: one button opens or closes the whole FAQ list, every answer already open inside.
+   Open, the button freezes at the top like a frozen row, and the capsule keeps out of the way until the last question has been read. */
 (function(){
   if(innerWidth>=768)return;
   var faq=document.getElementById('hmFaq'),grid=document.getElementById('faqGrid');
   if(!faq||!grid)return;
+  var title=faq.querySelector('.hm-sec-title');if(title)title.textContent='FAQ time';
+  var CLOSED='Basics Already Answered for you :)',STUCK='FAQ: Basics answered\u2026';
+  var bar=document.createElement('div');bar.className='faq-bar';
   var btn=document.createElement('button');
   btn.type='button';btn.className='faq-toggle';
   btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','faqGrid');
-  btn.innerHTML='<span class="faq-toggle-label">Show all questions</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
-  grid.parentNode.insertBefore(btn,grid);
-  var label=btn.firstChild;
+  btn.innerHTML='<span class="faq-toggle-label"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  var label=btn.firstChild;label.textContent=CLOSED;
+  bar.appendChild(btn);grid.parentNode.insertBefore(bar,grid);
   /* nothing inside is clickable: the rows never toggle on a phone */
   grid.addEventListener('click',function(e){e.stopPropagation();e.preventDefault()},true);
   [].forEach.call(grid.querySelectorAll('.hm-q-head'),function(h){h.setAttribute('tabindex','-1');h.setAttribute('aria-expanded','true');h.setAttribute('aria-disabled','true')});
   var busy=null;
   function done(){grid.removeEventListener('transitionend',onEnd);clearTimeout(busy)}
   function onEnd(e){if(e.target===grid&&e.propertyName==='height'){done();if(faq.classList.contains('faq-open'))grid.style.height='auto'}}
+  function isOpen(){return faq.classList.contains('faq-open')}
+
+  /* capsule hold: quiet while the questions are being read */
+  var endAt=0,released=false,lastY=scrollY,body=document.body;
+  function setLabel(txt){if(label.textContent!==txt)label.textContent=txt}
+  function check(){
+    var y=scrollY,dy=y-lastY;lastY=y;
+    var open=isOpen();
+    var r=bar.getBoundingClientRect();
+    var stuck=open&&r.top<=0.5&&faq.getBoundingClientRect().bottom>r.height+4;
+    bar.classList.toggle('stuck',stuck);
+    setLabel(stuck?STUCK:CLOSED);
+    if(!open){body.classList.remove('faq-hold','faq-rel');endAt=0;released=false;return}
+    var g=grid.getBoundingClientRect(),qs=grid.querySelectorAll('.hm-q'),last=qs.length?qs[qs.length-1].getBoundingClientRect():g;
+    var inList=g.bottom>0&&g.top<innerHeight;
+    if(!inList){released=false;endAt=0;body.classList.remove('faq-hold','faq-rel');return}
+    if(!released){
+      if(!endAt&&last.bottom<=innerHeight-8)endAt=Date.now();
+      /* the last question has been seen: the next scroll, either way, lets the capsule back */
+      if(endAt&&Date.now()-endAt>350&&Math.abs(dy)>3)released=true;
+    }
+    body.classList.toggle('faq-hold',!released);
+    body.classList.toggle('faq-rel',released);
+  }
+  var tk=false;addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(function(){tk=false;check()})}},{passive:true});
+  addEventListener('resize',check);
+
   btn.addEventListener('click',function(){
-    var open=!faq.classList.contains('faq-open');
+    var open=!isOpen();
     done();
     if(open){
       faq.classList.add('faq-open');
@@ -8273,15 +8312,20 @@ html{font-synthesis:none;}
       grid.style.height=target+'px';
       grid.addEventListener('transitionend',onEnd);
       busy=setTimeout(function(){grid.style.height='auto'},800);
+      released=false;endAt=0;
     }else{
       grid.style.height=grid.offsetHeight+'px';
       void grid.offsetHeight;
       faq.classList.remove('faq-open');
       grid.style.height='';
+      /* closing from the frozen bar: bring the title back into view */
+      var top=faq.getBoundingClientRect().top;
+      if(top<0){var y=scrollY+top-8;if(window.siteScrollTo)window.siteScrollTo(y);else scrollTo({top:y,behavior:'smooth'})}
     }
     btn.setAttribute('aria-expanded',open?'true':'false');
-    label.textContent=open?'Hide questions':'Show all questions';
+    check();
   });
+  check();
 })();
 </script>
 </body>
