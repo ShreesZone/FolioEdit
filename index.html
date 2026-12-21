@@ -4404,6 +4404,48 @@ html{font-synthesis:none;}
 </style>
 <link rel="stylesheet" href="sc/sc2.css">
 <link rel="stylesheet" href="sc/site.css">
+<style>
+/* =================================================================
+   Phone round 4: tighter statement, smaller testimonial cards, and
+   the FAQ as one dropdown. Phones only, nothing here reaches web.
+   ================================================================= */
+@media (max-width:767px){
+  /* the statement: tight leading */
+  html body #heroSeq #ln .line,
+  html body #heroSeq #ln .line .sl,
+  html body #heroSeq #ln .line .sl i,
+  html body #heroSeq #ln .line .wd{line-height:1.12 !important;}
+
+  /* testimonials: only the padding the content needs */
+  html body .hm-tcard{min-height:0 !important; justify-content:flex-start !important; gap:16px !important; padding:20px !important;}
+  html body .hm-tcard .hm-tbody{gap:12px !important;}
+
+  /* FAQ: closed under the title, one button opens every answer, already expanded in cards */
+  .faq-toggle{display:flex; align-items:center; justify-content:space-between; width:100%; height:48px; margin:20px 0 0; padding:0 20px; box-sizing:border-box;
+    border-radius:10px; border:1px solid rgba(90,0,205,.28); background:rgba(255,252,242,.7); color:#5A00CD;
+    font:400 16px/24px 'Mabry Pro',sans-serif; cursor:pointer; -webkit-tap-highlight-color:transparent;
+    transition:margin-bottom .6s var(--ease), background .3s ease;}
+  .faq-toggle:active{background:rgba(90,0,205,.08);}
+  .faq-toggle:focus-visible{outline:2px solid #5A00CD; outline-offset:3px;}
+  .faq-toggle svg{width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; transition:transform .45s var(--ease);}
+  .faq-toggle[aria-expanded="true"] svg{transform:rotate(180deg);}
+  #hmFaq.faq-open .faq-toggle{margin-bottom:12px;}
+
+  html body #faqGrid{display:flex !important; flex-direction:column; gap:12px; overflow:hidden;
+    transition:height .6s var(--ease), opacity .4s ease, visibility 0s linear 0s;}
+  html body #hmFaq:not(.faq-open) #faqGrid{height:0 !important; opacity:0; visibility:hidden; gap:0; transition:height .6s var(--ease), opacity .3s ease, visibility 0s linear .6s;}
+  html body #faqGrid .hm-q{background:#FFFFFF; border:0 !important; border-radius:16px; padding:20px;
+    box-shadow:0 1px 2px rgba(40,16,80,.05),0 12px 32px rgba(40,16,80,.09);
+    opacity:1 !important; transform:none !important; transition:none;}
+  html body #faqGrid .hm-q-head{padding:0 0 10px !important; pointer-events:none; cursor:default;}
+  html body #faqGrid .hm-q-ico{display:none !important;}
+  html body #faqGrid .hm-q-wrap{height:auto !important; overflow:visible !important;}
+  html body #faqGrid .hm-q-body{opacity:1 !important; transform:none !important; padding:0 !important;}
+}
+@media (max-width:767px) and (prefers-reduced-motion:reduce){
+  .faq-toggle, .faq-toggle svg, html body #faqGrid{transition:none !important;}
+}
+</style>
 </head>
 <body class="is-home">
 
@@ -7419,9 +7461,11 @@ html{font-synthesis:none;}
     wash.style.opacity=m>0?(1-seg(m,0,.55)).toFixed(3):'';
     proof.style.visibility='hidden';
     svcP.style.visibility=p>.53?'visible':'hidden';
+    /* the projects wait out of sight until the purple has filled the screen, so nothing shows or shakes under the card */
+    projS.style.visibility=p>.55?'visible':'hidden';
     /* while the screen is pinned the projects would keep rising underneath; hold them exactly
        where they will be, so they are already in place when the colour clears */
-    projS.style.setProperty('--pin-comp',(-Math.max(0,stage.getBoundingClientRect().bottom-innerHeight)).toFixed(1)+'px');
+    projS.style.setProperty('--pin-comp',Math.round(-Math.max(0,stage.getBoundingClientRect().bottom-innerHeight))+'px');
   }
 
   /* ---------- the timeline, driven by scroll ---------- */
@@ -7467,7 +7511,7 @@ html{font-synthesis:none;}
     var k=1-e3;
     layer.style.clipPath='inset('+(M.ct*k)+'px '+((M.vw-M.cl-M.cw)*k)+'px '+((M.vh+M.ext-M.ct-M.ch)*k)+'px '+(M.cl*k)+'px round '+(M.cr*k)+'px)';
 
-    if(M.phone){phoneScenes(p,e3)}else{
+    if(M.phone){phoneScenes(p,e3)}else{projS.style.visibility='';
 
     /* D: "In simple words?" holds, then drifts up and fades as the line rises in from below */
     var qi=seg(p,.52,.575),qo=E(seg(p,.65,.735));
@@ -8205,5 +8249,46 @@ html{font-synthesis:none;}
   html body .hm-q-body *{font-size:var(--web-body) !important;}
 }
 </style>
+<script>
+/* phones: one button opens or closes the whole FAQ list, every answer already open inside */
+(function(){
+  if(innerWidth>=768)return;
+  var faq=document.getElementById('hmFaq'),grid=document.getElementById('faqGrid');
+  if(!faq||!grid)return;
+  var btn=document.createElement('button');
+  btn.type='button';btn.className='faq-toggle';
+  btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','faqGrid');
+  btn.innerHTML='<span class="faq-toggle-label">Show all questions</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  grid.parentNode.insertBefore(btn,grid);
+  var label=btn.firstChild;
+  /* nothing inside is clickable: the rows never toggle on a phone */
+  grid.addEventListener('click',function(e){e.stopPropagation();e.preventDefault()},true);
+  [].forEach.call(grid.querySelectorAll('.hm-q-head'),function(h){h.setAttribute('tabindex','-1');h.setAttribute('aria-expanded','true');h.setAttribute('aria-disabled','true')});
+  var busy=null;
+  function done(){grid.removeEventListener('transitionend',onEnd);clearTimeout(busy)}
+  function onEnd(e){if(e.target===grid&&e.propertyName==='height'){done();if(faq.classList.contains('faq-open'))grid.style.height='auto'}}
+  btn.addEventListener('click',function(){
+    var open=!faq.classList.contains('faq-open');
+    done();
+    if(open){
+      faq.classList.add('faq-open');
+      grid.style.height='auto';
+      var target=grid.offsetHeight;
+      grid.style.height='0px';
+      void grid.offsetHeight;
+      grid.style.height=target+'px';
+      grid.addEventListener('transitionend',onEnd);
+      busy=setTimeout(function(){grid.style.height='auto'},800);
+    }else{
+      grid.style.height=grid.offsetHeight+'px';
+      void grid.offsetHeight;
+      faq.classList.remove('faq-open');
+      grid.style.height='';
+    }
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    label.textContent=open?'Hide questions':'Show all questions';
+  });
+})();
+</script>
 </body>
 </html>
