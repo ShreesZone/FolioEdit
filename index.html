@@ -4144,7 +4144,7 @@ html{font-synthesis:none;}
   /* FAQ answers ease in as their row opens */
   .hm-q-body{opacity:0; transform:translate3d(0,-6px,0); transition:opacity .45s ease .12s, transform .6s var(--ease);}
   .hm-q.open .hm-q-body{opacity:1; transform:none;}
-  html body #heroSeq .stage.on #qs .q{font-size:clamp(22px,6vw,26px) !important; line-height:1.2 !important; margin:0;}
+  html body #heroSeq .stage.on #qs .q{font-size:calc(clamp(22px,6vw,26px) + 2px) !important; line-height:1.2 !important; margin:0;}
   /* phones skip the numbers, buttons and lists: the landing ends on the purple statement */
   html body #heroSeq #proof{display:none !important;}
   #heroSeq .stage.on{height:370vh;}
@@ -7260,7 +7260,7 @@ html{font-synthesis:none;}
     if(phone){
       /* on the purple the statement reads larger, so it wraps to a narrower box first */
       var lfs=parseFloat(getComputedStyle(lnText).fontSize)||26;
-      M.pS0=Math.max(1,Math.min(28,Math.max(24,.07*vw))/lfs);
+      M.pS0=Math.max(1,Math.min(40,Math.max(24,.097*vw))/lfs);
       lnText.style.width=Math.min(M.lw,(vw-48)/M.pS0)+'px';
       if(!M.lnSrc)M.lnSrc=lnText.innerHTML;
       var words=[].map.call(lnText.querySelectorAll('.sl'),function(x){return x.textContent}).join(' ').replace(/[ \t\n\r]+/g,' ').trim().split(' ');
